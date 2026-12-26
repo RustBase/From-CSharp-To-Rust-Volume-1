@@ -68,7 +68,7 @@ fn ways_memo(cents: usize, memo: &mut [Option<u64>]) -> u64 {
 fn by_hand() {
     let mut memo: [Option<u64>; 41] = [None; 41];
     println!("by hand: {}", ways_memo(40, &mut memo));
-    // count the filled slots; filter is LINQ's Where (Chapter 18)
+    // count the filled slots; filter is LINQ's Where (Chapter 17)
     let filled = memo.iter().filter(|slot| slot.is_some()).count();
     println!("slots filled: {filled}");
 
