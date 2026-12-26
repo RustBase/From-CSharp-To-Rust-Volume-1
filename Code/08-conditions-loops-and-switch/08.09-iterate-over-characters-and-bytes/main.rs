@@ -3,7 +3,7 @@
 
 // Code 8.9.2
 fn main() {
-    let label = "丘 ☀";
+    let label = "丘 ７";
     let mut letters: u8 = 0;
 
     // chars() hands out one Unicode character at a time
@@ -18,9 +18,9 @@ fn main() {
     println!("letters: {letters}");
 
     // Watch out: outside the BMP, one char is two UTF-16 units
-    let rainbow = "丘 🌈";
-    assert_eq!(rainbow.chars().count(), 3);
-    assert_eq!(rainbow.encode_utf16().count(), 4);
+    let rare_kanji = "丘 𠮷";
+    assert_eq!(rare_kanji.chars().count(), 3);
+    assert_eq!(rare_kanji.encode_utf16().count(), 4);
     // Watch out: が typed as か plus a combining mark is two chars
     assert_eq!("か\u{3099}".chars().count(), 2);
     // Watch out: a byte turned into a char is the wrong character
@@ -31,7 +31,7 @@ fn main() {
 
 // Code 8.9.4
 fn bytes() {
-    let sign = "丘 ☀";
+    let sign = "丘 ７";
     let mut outside_ascii: u8 = 0;
 
     // bytes() hands out the UTF-8 bytes the text is stored as

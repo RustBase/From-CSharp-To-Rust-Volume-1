@@ -3,7 +3,7 @@
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 8.9.1
-var label = "丘 ☀";
+var label = "丘 ７";
 byte letters = 0;
 
 // foreach hands out one UTF-16 unit at a time
@@ -19,13 +19,13 @@ foreach (char ch in label)
 }
 Console.WriteLine($"letters: {letters}");
 
-// Watch out: foreach splits 🌈 into two halves; runes keep it whole
-var rainbow = "丘 🌈";
-if (rainbow.Length != 4 || rainbow.EnumerateRunes().Count() != 3)
+// Watch out: foreach splits 𠮷 into two halves; runes keep it whole
+var rareKanji = "丘 𠮷";
+if (rareKanji.Length != 4 || rareKanji.EnumerateRunes().Count() != 3)
     throw new Exception("expected 4 units and 3 runes");
 
 // Code 8.9.3
-var sign = "丘 ☀";
+var sign = "丘 ７";
 // GetBytes builds a new array of the UTF-8 bytes
 byte outsideAscii = 0;
 var position = 0;
