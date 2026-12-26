@@ -40,17 +40,17 @@ if ("🇯🇵".Length != 4 || "🇯🇵".EnumerateRunes().Count() != 2)
 var badgeLine = "東京 🎉";
 
 // a string is UTF-16 units, so Length counts them
-var units = badgeLine.Length;
-Console.WriteLine($"{badgeLine} in UTF-16: {units} units");
-var high = "🎉"[0];
-var low = "🎉"[1];
-Console.WriteLine($"🎉 in UTF-16: {(int)high} and {(int)low}");
+var unitCount = badgeLine.Length;
+Console.WriteLine($"{badgeLine} in UTF-16: {unitCount} units");
+var highSurrogate = "🎉"[0];
+var lowSurrogate = "🎉"[1];
+Console.WriteLine($"🎉 in UTF-16: {(int)highSurrogate} and {(int)lowSurrogate}");
 // half a pair is a valid char, but not a character
-if (char.IsSurrogate(high))
-    Console.WriteLine($"{(int)high} on its own: not a character");
+if (char.IsSurrogate(highSurrogate))
+    Console.WriteLine($"{(int)highSurrogate} on its own: not a character");
 else
-    Console.WriteLine($"{(int)high} on its own: {high}");
+    Console.WriteLine($"{(int)highSurrogate} on its own: {highSurrogate}");
 
 // Takeaway: the two halves make 127881 again
-if (char.ConvertToUtf32(high, low) != 127881)
+if (char.ConvertToUtf32(highSurrogate, lowSurrogate) != 127881)
     throw new Exception("expected 127881");

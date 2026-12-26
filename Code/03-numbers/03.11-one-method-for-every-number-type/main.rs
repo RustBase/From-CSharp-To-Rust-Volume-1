@@ -3,7 +3,7 @@
 
 // Code 3.11.2
 fn main() {
-    // the same line, compiled once for each type, thanks to shadowing
+    // the same line for each type; shadowing reuses the names
     let (first, second, third) = (640_u16, 410_u16, 275_u16);
     let meters = first + second + third;
     let (first, second, third) = (640_000_u32, 410_000_u32, 275_000_u32);

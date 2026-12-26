@@ -10,8 +10,8 @@ if (FindPhone(trackingCode) is string phone)
     Console.WriteLine($"{trackingCode}: call {phone}");
 else
     Console.WriteLine($"{trackingCode}: no phone on file");
-if (FindPhone(unknownCode) is string other)
-    Console.WriteLine($"{unknownCode}: call {other}");
+if (FindPhone(unknownCode) is string otherPhone)
+    Console.WriteLine($"{unknownCode}: call {otherPhone}");
 else
     Console.WriteLine($"{unknownCode}: no phone on file");
 var phoneOrNote = FindPhone(unknownCode) ?? "leave a card";

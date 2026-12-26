@@ -6,22 +6,22 @@ var raw = "17";
 var bad = "--";
 byte? gust = 38;
 
-// TryParse tests and names t in one step
-if (sbyte.TryParse(raw, out var t))
-    Console.WriteLine($"reading: {t}");
-if (sbyte.TryParse(bad, out var u))
-    Console.WriteLine($"reading: {u}");
+// TryParse tests and names parsed in one step
+if (sbyte.TryParse(raw, out var parsed))
+    Console.WriteLine($"reading: {parsed}");
+if (sbyte.TryParse(bad, out var missed))
+    Console.WriteLine($"reading: {missed}");
 else
     Console.WriteLine($"skipped: {bad}");
 // the type pattern tests the nullable and names its value
 if (gust is byte speed)
     Console.WriteLine($"gust: {speed} km/h");
 // a condition after && already sees the name
-if (sbyte.TryParse(raw, out var w) && w > 15)
-    Console.WriteLine($"warm: {w}");
+if (sbyte.TryParse(raw, out var warm) && warm > 15)
+    Console.WriteLine($"warm: {warm}");
 
-// Watch out: u is still in scope after the if, holding 0
-if (u != 0) throw new Exception("expected 0");
+// Watch out: missed is still in scope after the if, holding 0
+if (missed != 0) throw new Exception("expected 0");
 
 // Code 8.12.3
 string[] log = ["12", "--", "9"];

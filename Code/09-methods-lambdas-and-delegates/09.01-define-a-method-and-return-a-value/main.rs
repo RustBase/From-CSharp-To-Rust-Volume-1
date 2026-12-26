@@ -17,7 +17,7 @@ fn main() {
     println!("3 espressos: {}", line_total(250, 3));
     println!("order: {}", order_total(2, 3));
 
-    // Takeaway: the arguments became u32 and u8 at the call
+    // Takeaway: the last expression of line_total is its answer
     assert_eq!(line_total(latte, quantity), 680);
     early_return_or_nothing();
 }
@@ -40,7 +40,6 @@ fn early_return_or_nothing() {
     println!("100% off: {}", apply_discount(latte, 100));
     print_receipt("Mary", apply_discount(latte, 10));
 
-    // Watch out: a call to a function with no arrow gives (), a value
-    let nothing = drop(String::from("Mary"));
-    assert_eq!(nothing, ());
+    // Takeaway: a fn type with no arrow is one that returns ()
+    let _: fn(&str, u32) = print_receipt;
 }

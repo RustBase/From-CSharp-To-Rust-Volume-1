@@ -6,10 +6,10 @@ fn main() {
     let subject = "Printer on floor 3 not working!!";
     let about_printer = subject.starts_with("Printer");
     println!("about a printer: {}", if about_printer { "yes" } else { "no" });
-    let floor = subject.contains("floor");
-    println!("mentions a floor: {}", if floor { "yes" } else { "no" });
-    let scanner = subject.contains("scanner");
-    println!("mentions a scanner: {}", if scanner { "yes" } else { "no" });
+    let has_floor = subject.contains("floor");
+    println!("mentions a floor: {}", if has_floor { "yes" } else { "no" });
+    let has_scanner = subject.contains("scanner");
+    println!("mentions a scanner: {}", if has_scanner { "yes" } else { "no" });
 
     // Takeaway: case matters, and an empty pattern always matches
     assert!(!subject.contains("printer"));
@@ -34,15 +34,15 @@ fn find_either_end() {
     let subject = "Printer on floor 3 not working!!";
     // match: Rust's switch expression with patterns (section 8.2)
     match subject.find("floor") {
-        Some(at) => println!("floor at {at}"),
+        Some(position) => println!("floor at {position}"),
         None => println!("floor: not found"),
     }
     match subject.rfind('!') {
-        Some(last) => println!("last '!' at {last}"),
+        Some(position) => println!("last '!' at {position}"),
         None => println!("last '!': not found"),
     }
     match subject.find("scanner") {
-        Some(at) => println!("scanner at {at}"),
+        Some(position) => println!("scanner at {position}"),
         None => println!("scanner: not found"),
     }
 }
@@ -50,10 +50,10 @@ fn find_either_end() {
 // Code 7.3.8
 fn byte_positions() {
     let note = "3階のプリンター";
-    let at = note.find("プリンター").unwrap_or(0);
-    let utf16_index = note[..at].encode_utf16().count();
-    println!("printer: byte {at}, UTF-16 index {utf16_index}");
-    println!("from there: {}", &note[at..]);
+    let byte_offset = note.find("プリンター").unwrap_or(0);
+    let utf16_index = note[..byte_offset].encode_utf16().count();
+    println!("printer: byte {byte_offset}, UTF-16 index {utf16_index}");
+    println!("from there: {}", &note[byte_offset..]);
 
     // Watch out: rfind of an empty pattern is the length
     assert_eq!(note.rfind(""), Some(note.len()));

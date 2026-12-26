@@ -8,10 +8,10 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
     var ordinal = StringComparison.Ordinal;
     var aboutPrinter = subject.StartsWith("Printer", ordinal);
     Console.WriteLine($"about a printer: {(aboutPrinter ? "yes" : "no")}");
-    var floor = subject.Contains("floor");
-    Console.WriteLine($"mentions a floor: {(floor ? "yes" : "no")}");
-    var scanner = subject.Contains("scanner");
-    Console.WriteLine($"mentions a scanner: {(scanner ? "yes" : "no")}");
+    var hasFloor = subject.Contains("floor");
+    Console.WriteLine($"mentions a floor: {(hasFloor ? "yes" : "no")}");
+    var hasScanner = subject.Contains("scanner");
+    Console.WriteLine($"mentions a scanner: {(hasScanner ? "yes" : "no")}");
 }
 // Code 7.3.3
 {
@@ -24,11 +24,12 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 7.3.5
 {
     var subject = "Printer on floor 3 not working!!";
-    var at = subject.IndexOf("floor", StringComparison.Ordinal);
-    Console.WriteLine($"floor at {at}");
+    var floorPosition = subject.IndexOf("floor", StringComparison.Ordinal);
+    Console.WriteLine($"floor at {floorPosition}");
     Console.WriteLine($"last '!' at {subject.LastIndexOf('!')}");
-    var scanner = subject.IndexOf("scanner", StringComparison.Ordinal);
-    Console.WriteLine(scanner < 0 ? "scanner: not found" : $"scanner at {scanner}");
+    var scannerPosition = subject.IndexOf("scanner", StringComparison.Ordinal);
+    Console.WriteLine(scannerPosition < 0
+        ? "scanner: not found" : $"scanner at {scannerPosition}");
 }
 // Code 7.3.7
 {

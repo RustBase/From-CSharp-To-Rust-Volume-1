@@ -15,8 +15,8 @@ fn main() {
     let normalized: String = typed.nfc().collect();
     let equal = normalized == stored;
     println!("after NFC, equal: {}", if equal { "yes" } else { "no" });
-    let composed = is_nfc(typed);
-    println!("typed is NFC: {}", if composed { "yes" } else { "no" });
+    let is_composed = is_nfc(typed);
+    println!("typed is NFC: {}", if is_composed { "yes" } else { "no" });
 
     // Watch out: NFD takes プ apart again, and the byte lengths differ
     let decomposed: String = stored.nfd().collect();
@@ -35,15 +35,17 @@ fn graphemes() {
     let flag = "🇯🇵";
 
     // graphemes(true) splits the text into what a reader sees
-    let points = word.chars().count();
-    let seen = word.graphemes(true).count();
-    println!("word: {points} code points, {seen} graphemes");
-    let units = family.encode_utf16().count();
-    let people = family.graphemes(true).count();
-    println!("family: {units} UTF-16 units, {people} grapheme");
+    let code_points = word.chars().count();
+    let word_graphemes = word.graphemes(true).count();
+    println!("word: {code_points} code points, {word_graphemes} graphemes");
+    let family_units = family.encode_utf16().count();
+    let family_graphemes = family.graphemes(true).count();
+    println!(
+        "family: {family_units} UTF-16 units, {family_graphemes} grapheme"
+    );
     let flag_units = flag.encode_utf16().count();
-    let flags = flag.graphemes(true).count();
-    println!("flag: {flag_units} UTF-16 units, {flags} grapheme");
+    let flag_graphemes = flag.graphemes(true).count();
+    println!("flag: {flag_units} UTF-16 units, {flag_graphemes} grapheme");
 
     // Takeaway: the family is 5 code points, the flag 2
     assert_eq!((family.chars().count(), flag.chars().count()), (5, 2));

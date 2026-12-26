@@ -11,19 +11,19 @@ Console.WriteLine($"route is between 1 and 6: {routeOk}");
 Console.WriteLine($"effort is at least 0 and below 1: {effortOk}");
 
 // a generator of our own, kept in a variable
-var rng = new Random();
-var tomorrow = rng.Next(1, 7);
+var generator = new Random();
+var tomorrow = generator.Next(1, 7);
 var tomorrowOk = tomorrow >= 1 && tomorrow <= 6 ? "yes" : "no";
 Console.WriteLine($"tomorrow's route is between 1 and 6: {tomorrowOk}");
 
 // Watch out: the upper bound of Next is left out
-var belowSix = rng.Next(1, 6);
+var belowSix = generator.Next(1, 6);
 if (belowSix < 1 || belowSix > 5)
     throw new Exception("Next(1, 6) never gives 6");
 // Watch out: an empty range throws
 try
 {
-    _ = rng.Next(7, 1);
+    _ = generator.Next(7, 1);
     throw new Exception("expected ArgumentOutOfRangeException");
 }
 catch (ArgumentOutOfRangeException) { }

@@ -8,11 +8,11 @@ byte letters = 0;
 
 // foreach hands out one UTF-16 unit at a time
 var index = 0;
-foreach (char c in label)
+foreach (char ch in label)
 {
-    var letter = char.IsLetter(c);
+    var letter = char.IsLetter(ch);
     var answer = letter ? "yes" : "no";
-    Console.WriteLine($"    char {index}: [{c}] letter: {answer}");
+    Console.WriteLine($"    char {index}: [{ch}] letter: {answer}");
     if (letter)
         letters++;
     index++;
@@ -29,10 +29,10 @@ var sign = "丘 ☀";
 // GetBytes builds a new array of the UTF-8 bytes
 byte outsideAscii = 0;
 var position = 0;
-foreach (var b in System.Text.Encoding.UTF8.GetBytes(sign))
+foreach (var utf8Byte in System.Text.Encoding.UTF8.GetBytes(sign))
 {
-    Console.WriteLine($"    byte {position}: {b:x}");
-    if (b > 127)
+    Console.WriteLine($"    byte {position}: {utf8Byte:x}");
+    if (utf8Byte > 127)
         outsideAscii++;
     position++;
 }

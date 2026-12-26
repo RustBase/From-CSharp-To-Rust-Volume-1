@@ -20,7 +20,7 @@ ulong Ways(uint cents)
 uint amount = 40;
 Console.WriteLine($"ways to pay {amount} cents: {Ways(amount)}");
 Console.WriteLine($"results computed: {cache.Count}");
-Console.WriteLine($"again: {Ways(amount)}");
+Console.WriteLine($"ways to pay {amount} cents again: {Ways(amount)}");
 Console.WriteLine($"results computed: {cache.Count}");
 
 // Code 9.14.3

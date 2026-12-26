@@ -23,18 +23,18 @@ if (lapMinutes < bestLap)
     Console.WriteLine($"new best lap: {lapMinutes} min");
 
 // Watch out: NaN == NaN is false, with no warning; Equals says true
-var nan = double.NaN;
-if (emptySpeed == nan || !emptySpeed.Equals(nan))
+var notANumber = double.NaN;
+if (emptySpeed == notANumber || !emptySpeed.Equals(notANumber))
     throw new Exception("NaN comparison");
 // Watch out: infinity prints Infinity in C#
 if (pausedSpeed.ToString() != "Infinity" || (-pausedSpeed).ToString() != "-Infinity")
     throw new Exception("expected Infinity");
 // Watch out: integer division by zero throws
-uint distanceM = 42195;
+uint distanceMeters = 42195;
 uint pausedSeconds = 0;
 try
 {
-    _ = distanceM / pausedSeconds;
+    _ = distanceMeters / pausedSeconds;
     throw new Exception("expected DivideByZeroException");
 }
 catch (DivideByZeroException) { }

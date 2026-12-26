@@ -8,24 +8,24 @@ fn main() {
     let mut warmest: usize = 0;
 
     // enumerate() pairs each item with its position, from 0
-    for (i, t) in readings.iter().enumerate() {
-        println!("    {i}: {} {t}", days[i]);
-        if *t > readings[warmest] {
-            warmest = i;
+    for (j, reading) in readings.iter().enumerate() {
+        println!("    day {j}: {}, {reading} degrees", days[j]);
+        if *reading > readings[warmest] {
+            warmest = j;
         }
     }
     println!("warmest: {}", days[warmest]);
     // a neighbor needs the index itself
-    for i in 1..readings.len() {
-        if readings[i] > readings[i - 1] {
-            println!("    {i}: rose on {}", days[i]);
+    for j in 1..readings.len() {
+        if readings[j] > readings[j - 1] {
+            println!("    day {j}: rose on {}", days[j]);
         }
     }
 
     // Watch out: enumerate after rev counts from 0 again
     let mut first: (usize, &str) = (9, "");
-    for (i, day) in days.iter().rev().enumerate() {
-        first = (i, *day);
+    for (j, day) in days.iter().rev().enumerate() {
+        first = (j, *day);
         break;
     }
     assert_eq!(first, (0, "Wed"));
@@ -41,14 +41,14 @@ fn together() {
 
     // zip pairs items at the same position; it stops at the shorter
     // enumerate() after zip numbers the pairs
-    for (i, (day, w)) in weekdays.iter().zip(&wind).enumerate() {
-        println!("    {i}: {day} wind: {w} km/h");
+    for (j, (day, speed)) in weekdays.iter().zip(&wind).enumerate() {
+        println!("    day {j}: {day}, wind {speed} km/h");
     }
     // a third sequence is a second zip, so the pattern nests
     let week = weekdays.iter().zip(&noon).zip(&wind);
-    for (i, ((day, t), w)) in week.enumerate() {
-        if *w > 20 {
-            println!("    {i}: {day} windy at {t} degrees");
+    for (j, ((day, reading), speed)) in week.enumerate() {
+        if *speed > 20 {
+            println!("    day {j}: {day}, windy at {reading} degrees");
         }
     }
 }

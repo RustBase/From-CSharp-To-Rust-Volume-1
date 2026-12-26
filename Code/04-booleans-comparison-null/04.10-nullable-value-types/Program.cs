@@ -6,10 +6,10 @@ byte? attempts = 2;
 byte? untried = null;
 
 // HasValue says whether there is a number
-if (attempts.HasValue)
-    Console.WriteLine("PX-4821 attempts recorded: yes");
-if (!untried.HasValue)
-    Console.WriteLine("untried attempts recorded: no");
+var recordedWord = attempts.HasValue ? "yes" : "no";
+Console.WriteLine($"PX-4821 attempts recorded: {recordedWord}");
+var untriedWord = untried.HasValue ? "yes" : "no";
+Console.WriteLine($"untried attempts recorded: {untriedWord}");
 
 // GetValueOrDefault gives the number, or the type's default, 0
 var soFar = attempts.GetValueOrDefault();
@@ -29,18 +29,20 @@ if (noneYet.GetValueOrDefault() != untried.GetValueOrDefault()
     throw new Exception("0 is a value");
 
 // Code 4.10.3
-byte? recorded = 2;
-byte? fresh = null;
+byte? recordedAttempts = 2;
+byte? freshAttempts = null;
 
 // + is lifted over a nullable: null in, null out
-var next = recorded + 1;
-var freshNext = fresh + 1;
-if (next is int count)
+var nextAttempt = recordedAttempts + 1;
+var freshNextAttempt = freshAttempts + 1;
+if (nextAttempt is int count)
     Console.WriteLine($"next attempt: {count}");
 else
     Console.WriteLine("next attempt: unknown");
-if (freshNext is null)
+if (freshNextAttempt is int freshNumber)
+    Console.WriteLine($"fresh parcel next attempt: {freshNumber}");
+else
     Console.WriteLine("fresh parcel next attempt: unknown");
 // take the number out first to count from zero
-var firstAttempt = fresh.GetValueOrDefault() + 1;
+var firstAttempt = freshAttempts.GetValueOrDefault() + 1;
 Console.WriteLine($"fresh parcel, counting from zero: {firstAttempt}");

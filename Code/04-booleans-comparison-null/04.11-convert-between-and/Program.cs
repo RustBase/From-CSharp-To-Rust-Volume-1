@@ -23,14 +23,17 @@ var weightText = "2.4";
 var badWeightText = "heavy";
 
 // TryParse into a double? keeps the value and drops the reason
-double? weight = double.TryParse(weightText, out var kg) ? kg : null;
+double? weight =
+    double.TryParse(weightText, out var parsed) ? parsed : null;
 double? badWeight =
     double.TryParse(badWeightText, out var misread) ? misread : null;
-if (weight is double known)
-    Console.WriteLine($"weight: {known} kg");
+if (weight is double kilograms)
+    Console.WriteLine($"weight: {kilograms} kg");
 else
     Console.WriteLine($"weight {weightText}: unknown");
-if (badWeight is null)
+if (badWeight is double badKilograms)
+    Console.WriteLine($"weight: {badKilograms} kg");
+else
     Console.WriteLine($"weight {badWeightText}: unknown");
 
 // Watch out: double.Parse says why it failed

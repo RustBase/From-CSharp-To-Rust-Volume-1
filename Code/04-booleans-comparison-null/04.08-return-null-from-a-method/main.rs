@@ -48,7 +48,7 @@ fn find_phone_early(tracking_code: &str) -> Option<&str> {
     Some("+351 912 345 678")
 }
 
-fn build_phone(local: &str) -> Option<String> {
-    let phone = format!("+351 {local}");
+fn build_phone(local_part: &str) -> Option<String> {
+    let phone = format!("+351 {local_part}");
     Some(phone)
 }

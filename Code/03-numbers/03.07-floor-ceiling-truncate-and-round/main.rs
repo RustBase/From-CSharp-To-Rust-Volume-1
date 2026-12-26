@@ -19,7 +19,7 @@ fn main() {
         gradient.ceil(),
         gradient.trunc()
     );
-    // round first, then convert with as
+    // floor first, then convert with as
     let whole_speed = average_speed.floor() as u8;
     println!("whole km/h: {whole_speed}");
 

@@ -11,19 +11,19 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 5.7.3
 {
     var sign = "Rust 東京";
-    var fifth = sign[5];
-    var sixth = sign[6];
-    Console.WriteLine($"index 5: {fifth}, index 6: {sixth}");
+    var sixth = sign[5];
+    var seventh = sign[6];
+    Console.WriteLine($"index 5: {sixth}, index 6: {seventh}");
     // sign[10] would throw IndexOutOfRangeException
-    var far = 10 < sign.Length ? sign[10].ToString() : "none";
-    Console.WriteLine($"index 10: {far}");
+    var pastEnd = 10 < sign.Length ? sign[10].ToString() : "none";
+    Console.WriteLine($"index 10: {pastEnd}");
 }
 // Code 5.7.5
 {
     var sign = "Rust 東京";
     // GetBytes builds a new array
-    byte[] utf8 = System.Text.Encoding.UTF8.GetBytes(sign);
-    Console.WriteLine($"byte 0: {utf8[0]}, byte 5: {utf8[5]}");
+    byte[] utf8Bytes = System.Text.Encoding.UTF8.GetBytes(sign);
+    Console.WriteLine($"byte 0: {utf8Bytes[0]}, byte 5: {utf8Bytes[5]}");
 }
 // Check: a C# char is half of 𠮷
 if (!char.IsHighSurrogate("𠮷"[0])) throw new Exception("high surrogate");

@@ -27,4 +27,4 @@ if (temperature + 1 != 22.5) throw new Exception("int widened");
 if (!ReferenceEquals(observer, name)) throw new Exception("one string");
 
 static string ObserverOr(string name, string fallback) =>
-    name == "" ? fallback : name;
+    name.Length == 0 ? fallback : name;

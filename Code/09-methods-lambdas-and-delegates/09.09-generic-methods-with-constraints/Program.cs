@@ -10,13 +10,13 @@ Console.WriteLine($"heaviest bag: {Largest(beanWeights)}");
 // the constraint makes CompareTo available on T
 static T Largest<T>(T[] items) where T : IComparable<T>
 {
-    var max = items[0];
+    var maximum = items[0];
     foreach (var item in items)
     {
-        if (item.CompareTo(max) > 0)
-            max = item;
+        if (item.CompareTo(maximum) > 0)
+            maximum = item;
     }
-    return max;
+    return maximum;
 }
 
 // Watch out: CompareTo puts NaN below every number

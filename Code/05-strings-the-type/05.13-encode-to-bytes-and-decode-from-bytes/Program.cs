@@ -9,7 +9,7 @@ var city = "東京";
 byte[] bytes = System.Text.Encoding.UTF8.GetBytes(city);
 Console.WriteLine($"{city} as UTF-8: [{string.Join(", ", bytes)}]");
 var byteCount = bytes.Length;
-var charCount = city.Length;
+var charCount = city.EnumerateRunes().Count();
 Console.WriteLine($"{byteCount} bytes for {charCount} characters");
 
 // GetString converts back to UTF-16

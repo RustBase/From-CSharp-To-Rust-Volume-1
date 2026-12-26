@@ -3,27 +3,27 @@
 
 // Code 7.14.2
 fn main() {
-    let id = "TCK-00042";
+    let ticket_id = "TCK-00042";
     let status = "OPEN";
     let subject = "  3階のプリンター 故障  ";
 
     // trim and a range return views of subject: no copy
     let trimmed = subject.trim();
     let end = trimmed.find(' ').unwrap_or(trimmed.len());
-    let word = &trimmed[..end];
+    let first_word = &trimmed[..end];
 
     // reserve the bytes once, then copy each piece in
-    let total = id.len() + 2 + status.len() + 2 + word.len();
+    let total = ticket_id.len() + 2 + status.len() + 2 + first_word.len();
     let mut label = String::with_capacity(total);
-    label.push_str(id);
+    label.push_str(ticket_id);
     label.push_str(" [");
     label.push_str(status);
     label.push_str("] ");
-    label.push_str(word);
+    label.push_str(first_word);
     println!("label: {label}");
 
-    // Takeaway: word points into subject, at byte 2
-    assert!(std::ptr::eq(word.as_ptr(), subject[2..].as_ptr()));
+    // Takeaway: first_word points into subject, at byte 2
+    assert!(std::ptr::eq(first_word.as_ptr(), subject[2..].as_ptr()));
     // Takeaway: nothing grew
     assert_eq!(label.capacity(), total);
     // Watch out: the capacity counts bytes: 39, where C# needs 25 chars
@@ -44,12 +44,12 @@ fn main() {
 use std::fmt::Write;
 
 fn formatted() {
-    let number: u32 = 42;
+    let ticket_number: u32 = 42;
     let floor: u8 = 3;
 
     // write! formats straight into a String reserved up front
     let mut written = String::with_capacity(32);
-    write!(written, "TCK-{number:05} floor {floor}").unwrap();
+    write!(written, "TCK-{ticket_number:05} floor {floor}").unwrap();
     println!("written: {written}");
 
     // Takeaway: still the one allocation

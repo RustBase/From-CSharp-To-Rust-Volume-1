@@ -39,17 +39,17 @@ Console.WriteLine($"low battery bit: {batteryBit}");
 // >> keeps the sign of an int; >>> fills with zeros
 var lowestPoint = -12;
 var halved = lowestPoint >> 1;
-var logical = lowestPoint >>> 1;
+var zeroFilled = lowestPoint >>> 1;
 Console.WriteLine($"lowest point {lowestPoint} >> 1: {halved}");
-Console.WriteLine($"as unsigned: {logical}");
+Console.WriteLine($"as unsigned: {zeroFilled}");
 
 // counting and rotating are static methods on the type
 var sensorsOn = byte.PopCount(finalStatus);
-var firstSet = byte.TrailingZeroCount(finalStatus);
-var topClear = byte.LeadingZeroCount(finalStatus);
+var lowestSetBit = byte.TrailingZeroCount(finalStatus);
+var topZeros = byte.LeadingZeroCount(finalStatus);
 var rotated = byte.RotateLeft(finalStatus, 1);
-Console.WriteLine($"bits set: {sensorsOn}, lowest set bit: {firstSet}");
-Console.WriteLine($"leading zeros: {topClear}, rotated left by 1: {rotated}");
+Console.WriteLine($"bits set: {sensorsOn}, lowest set bit: {lowestSetBit}");
+Console.WriteLine($"leading zeros: {topZeros}, rotated left by 1: {rotated}");
 
 // Watch out: BitOperations counts in 32 bits
 if (System.Numerics.BitOperations.LeadingZeroCount(7u) != 29

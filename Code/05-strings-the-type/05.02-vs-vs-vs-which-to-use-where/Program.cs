@@ -11,13 +11,13 @@ string fullName = attendee + " Smith";
 ReadOnlySpan<char> view = fullName.AsSpan();
 // one UTF-16 code unit, 2 bytes
 char seat = 'B';
-char initial = 'あ';
+char kana = 'あ';
 // 𠮷 needs two UTF-16 units, so one char cannot hold it
 string rare = "𠮷";
 Console.WriteLine($"attendee: {attendee}");
 Console.WriteLine($"full name: {fullName}");
 Console.WriteLine($"view: {view}");
-Console.WriteLine($"seat: {seat}, initial: {initial}, rare: {rare}");
+Console.WriteLine($"seat: {seat}, kana: {kana}, rare: {rare}");
 
 // Watch out: 𠮷 is two chars in C#
 if (rare.Length != 2 || !char.IsHighSurrogate(rare[0])) throw new Exception("surrogate pair");

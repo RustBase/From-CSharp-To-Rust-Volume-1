@@ -8,14 +8,14 @@ var speedText = "28.13";
 var lowestText = "-12";
 
 // byte.TryParse names the type in the method
-var cadence = byte.TryParse(cadenceText, out var rpm) ? rpm : (byte)0;
+var cadence = byte.TryParse(cadenceText, out var turns) ? turns : (byte)0;
 // TryParse accepts spaces around the number
-var battery = byte.TryParse(batteryText, out var level) ? level : (byte)0;
+var battery = byte.TryParse(batteryText, out var charge) ? charge : (byte)0;
 Console.WriteLine($"cadence: {cadence} rpm, battery: {battery}%");
 
 // double.TryParse and short.TryParse for a float and a signed number
-var speed = double.TryParse(speedText, out var kmh) ? kmh : 0.0;
-var lowestPoint = short.TryParse(lowestText, out var height) ? height : 0;
+var speed = double.TryParse(speedText, out var velocity) ? velocity : 0.0;
+var lowestPoint = short.TryParse(lowestText, out var meters) ? meters : 0;
 Console.WriteLine($"speed: {speed} km/h, lowest point: {lowestPoint} m");
 
 // Takeaway: TryParse accepts the space that parse rejects

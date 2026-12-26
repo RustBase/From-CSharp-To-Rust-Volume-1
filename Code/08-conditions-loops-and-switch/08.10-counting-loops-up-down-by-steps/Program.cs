@@ -4,10 +4,10 @@
 // Code 8.10.1
 sbyte[] readings = [12, 15, 9];
 
-// i < readings.Length leaves the end out
-for (var i = 0; i < readings.Length; i++)
+// j < readings.Length leaves the end out
+for (var j = 0; j < readings.Length; j++)
 {
-    Console.WriteLine($"    hour {i}: {readings[i]}");
+    Console.WriteLine($"    hour {j}: {readings[j]}");
 }
 // hour <= 18 includes the end
 for (byte hour = 6; hour <= 18; hour++)
@@ -27,5 +27,5 @@ for (byte minutes = 3; minutes >= 1; minutes--)
     Console.WriteLine($"    upload in {minutes}");
 for (byte hour = 0; hour < 24; hour += 8)
     Console.WriteLine($"    self-check at {hour}");
-for (var i = morning.Length - 1; i >= 0; i--)
-    Console.WriteLine($"    newest first, hour {i}: {morning[i]}");
+for (var j = morning.Length - 1; j >= 0; j--)
+    Console.WriteLine($"    newest first, hour {j}: {morning[j]}");

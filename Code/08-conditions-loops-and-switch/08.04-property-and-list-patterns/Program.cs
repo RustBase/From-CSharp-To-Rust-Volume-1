@@ -6,9 +6,9 @@
     Reading reading = new Rain(4.5);
     var text = reading switch
     {
-        Rain { Mm: > 0 } rain => $"rain: {rain.Mm} mm",
+        Rain { Millimeters: > 0 } rain => $"rain: {rain.Millimeters} mm",
         Rain => "rain: dry",
-        Temp { Degrees: var degrees } => $"temperature: {degrees} degrees",
+        Temperature { Degrees: var degrees } => $"temperature: {degrees} degrees",
         _ => "unknown reading",
     };
     Console.WriteLine($"reading: {text}");
@@ -57,6 +57,6 @@
 }
 
 abstract record Reading;
-record Rain(double Mm) : Reading;
-record Temp(double Degrees) : Reading;
+record Rain(double Millimeters) : Reading;
+record Temperature(double Degrees) : Reading;
 record Wind(double? Gust) : Reading;

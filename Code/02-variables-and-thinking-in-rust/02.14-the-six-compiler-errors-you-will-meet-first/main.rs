@@ -3,7 +3,7 @@
 
 // Code 2.14.2
 fn observer_or(name: &str, fallback: &str) -> String {
-    if name == "" { String::from(fallback) } else { String::from(name) }
+    if name.is_empty() { String::from(fallback) } else { String::from(name) }
 }
 
 fn main() {

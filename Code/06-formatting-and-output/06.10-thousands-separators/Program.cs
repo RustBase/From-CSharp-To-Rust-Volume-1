@@ -4,13 +4,13 @@
 // Code 6.10.1
 var turnover = 1234567.891;
 int refund = -1000;
-ushort invoices = 999;
+ushort invoiceCount = 999;
 
 // N groups the digits; the number after it is the decimals
 Console.WriteLine($"N0: {turnover:N0}");
 Console.WriteLine($"N2: {turnover:N2}");
 Console.WriteLine($"refund: {refund:N0}");
-Console.WriteLine($"invoices: {invoices:N0}");
+Console.WriteLine($"invoices: {invoiceCount:N0}");
 // the width and N2 share one format item
 Console.WriteLine($"right: [{turnover,15:N2}]");
 

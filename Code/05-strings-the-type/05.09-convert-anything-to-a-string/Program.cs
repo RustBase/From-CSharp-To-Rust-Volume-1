@@ -19,8 +19,8 @@ Console.WriteLine($"checked in: {flagText}");
 var label = $"{eventName} #{badgeNumber}, seat {seat}";
 Console.WriteLine($"label: {label}");
 
-// ?. gives null for null, and ?? chooses the text for it
-var middleText = middleName?.ToString() ?? "none";
+// ?? chooses the text to use when the value is null
+var middleText = middleName ?? "none";
 Console.WriteLine($"middle name: {middleText}");
 
 // Takeaway: plain ToString gives True and False

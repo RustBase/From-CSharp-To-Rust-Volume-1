@@ -37,7 +37,7 @@ fn main() {
 }
 
 // Code 10.3.4
-fn read_port_text(line: &str) -> Result<u16, String> {
+fn read_port_with_message(line: &str) -> Result<u16, String> {
     let (_, text) = line.split_once('=').ok_or("no '=' in the line")?;
     let port = text
         .parse::<u16>()
@@ -48,7 +48,7 @@ fn read_port_text(line: &str) -> Result<u16, String> {
 fn own_words() {
     let lines = ["port=8080", "port=70000", "color"];
     for index in 0..lines.len() {
-        match read_port_text(lines[index]) {
+        match read_port_with_message(lines[index]) {
             Ok(port) => println!("    line {index}: port {port}"),
             Err(message) => println!("    line {index}: {message}"),
         }

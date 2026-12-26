@@ -14,12 +14,10 @@ fn main() {
     println!("slot is later: {slot_later}");
     // cmp names the answer: Less, Equal or Greater
     let order = slot.cmp(&other_slot);
-    let word = if order == Ordering::Less {
-        "before"
-    } else if order == Ordering::Greater {
-        "after"
-    } else {
-        "at the same time as"
+    let word = match order {
+        Ordering::Less => "before",
+        Ordering::Greater => "after",
+        Ordering::Equal => "at the same time as",
     };
     println!("slot comes {word} the other slot");
     let earliest = slot.min(other_slot);

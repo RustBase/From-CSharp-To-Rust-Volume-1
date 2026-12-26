@@ -23,13 +23,13 @@ fn main() {
     // Watch out: the first letter can grow, ﬁ becomes FI
     assert_eq!(capitalize("ﬁle"), "FIle");
     // Watch out: swap case is a map over the characters
-    let swapped: String = "John Smith".chars().map(swap).collect();
+    let swapped: String = "John Smith".chars().map(swap_case).collect();
     assert_eq!(swapped, "jOHN sMITH");
 
     titles();
 }
 
-fn swap(character: char) -> String {
+fn swap_case(character: char) -> String {
     if character.is_uppercase() {
         character.to_lowercase().to_string()
     } else {
@@ -41,8 +41,8 @@ fn swap(character: char) -> String {
 // each word in turn; a word in capitals is kept as an acronym
 fn title_case(text: &str) -> String {
     let (word, rest) = text.split_once(' ').unwrap_or((text, ""));
-    let kept = word == word.to_uppercase();
-    let titled = if kept { word.to_string() } else { capitalize(word) };
+    let is_acronym = word == word.to_uppercase();
+    let titled = if is_acronym { word.to_string() } else { capitalize(word) };
     if rest.is_empty() {
         return titled;
     }

@@ -7,12 +7,12 @@ fn main() {
     let bad = "--";
     let gust: Option<u8> = Some(38);
 
-    // if let tries the pattern Ok(t) and names t for the block
-    if let Ok(t) = raw.parse::<i8>() {
-        println!("reading: {t}");
+    // if let tries Ok(parsed) and names parsed for the block
+    if let Ok(parsed) = raw.parse::<i8>() {
+        println!("reading: {parsed}");
     }
-    if let Ok(t) = bad.parse::<i8>() {
-        println!("reading: {t}");
+    if let Ok(parsed) = bad.parse::<i8>() {
+        println!("reading: {parsed}");
     } else {
         println!("skipped: {bad}");
     }
@@ -20,9 +20,9 @@ fn main() {
     if let Some(speed) = gust {
         println!("gust: {speed} km/h");
     }
-    // a let chain adds a condition that already sees t
-    if let Ok(t) = raw.parse::<i8>() && t > 15 {
-        println!("warm: {t}");
+    // a let chain adds a condition that already sees parsed
+    if let Ok(parsed) = raw.parse::<i8>() && parsed > 15 {
+        println!("warm: {parsed}");
     }
 
     early();

@@ -39,7 +39,7 @@ fn names() {
     println!("label: {}", label(&regular));
     println!("label: {}", label(regular));
 
-    // Takeaway: the same idea for paths, impl AsRef<Path>
-    let receipt = std::path::Path::new("receipts/mary.txt");
-    assert_eq!(receipt.as_os_str(), "receipts/mary.txt");
+    // the same idea for paths: a &str can lend a &Path
+    let receipt: &std::path::Path = "receipts/mary.txt".as_ref();
+    assert!(receipt.ends_with("mary.txt"));
 }

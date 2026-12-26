@@ -30,8 +30,8 @@
 {
     try
     {
-        var text = File.ReadAllText("settings.missing");
-        Console.WriteLine($"read {text.Length} bytes");
+        File.ReadAllText("settings.missing");
+        Console.WriteLine("settings file read");
     }
     catch (FileNotFoundException)
     {

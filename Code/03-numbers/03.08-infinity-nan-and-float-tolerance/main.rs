@@ -41,9 +41,9 @@ fn main() {
     assert_eq!(format!("{}", -paused_speed), "-inf");
     assert_eq!(format!("{empty_speed}"), "NaN");
     // Watch out: integer division by zero has no infinity
-    let distance_m: u32 = 42195;
+    let distance_meters: u32 = 42195;
     let paused_seconds: u32 = 0;
-    assert_eq!(distance_m.checked_div(paused_seconds), None);
+    assert_eq!(distance_meters.checked_div(paused_seconds), None);
 
     tolerance();
 }

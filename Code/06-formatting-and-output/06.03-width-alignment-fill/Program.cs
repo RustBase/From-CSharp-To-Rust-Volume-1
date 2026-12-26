@@ -7,8 +7,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
     var customer = "喫茶さくら";
     var title = $" {customer} ";
     // centered by hand
-    var left = title.PadLeft((30 + title.Length) / 2, '*');
-    Console.WriteLine($"|{left.PadRight(30, '*')}|");
+    var paddedLeft = title.PadLeft((30 + title.Length) / 2, '*');
+    Console.WriteLine($"|{paddedLeft.PadRight(30, '*')}|");
 }
 // Code 6.3.3
 {

@@ -48,23 +48,23 @@ fn shift_and_count() {
     // >> keeps the sign of an i32; on a u32 it fills with zeros, like >>>
     let lowest_point: i32 = -12;
     let halved = lowest_point >> 1;
-    let logical = (lowest_point as u32) >> 1;
+    let zero_filled = (lowest_point as u32) >> 1;
     println!("lowest point {lowest_point} >> 1: {halved}");
-    println!("as unsigned: {logical}");
+    println!("as unsigned: {zero_filled}");
 
     // counting and rotating are methods on the number
     let sensors_on = final_status.count_ones();
-    let first_set = final_status.trailing_zeros();
-    let top_clear = final_status.leading_zeros();
+    let lowest_set_bit = final_status.trailing_zeros();
+    let top_zeros = final_status.leading_zeros();
     let rotated = final_status.rotate_left(1);
-    println!("bits set: {sensors_on}, lowest set bit: {first_set}");
-    println!("leading zeros: {top_clear}, rotated left by 1: {rotated}");
+    println!("bits set: {sensors_on}, lowest set bit: {lowest_set_bit}");
+    println!("leading zeros: {top_zeros}, rotated left by 1: {rotated}");
 
     // Takeaway: the type decides how >> fills
     assert_eq!(halved, -6);
-    assert_eq!(logical, 2_147_483_642);
+    assert_eq!(zero_filled, 2_147_483_642);
     // Takeaway: counts within the eight bits of a u8
-    assert_eq!((sensors_on, first_set, top_clear, rotated), (2, 2, 0, 9));
+    assert_eq!((sensors_on, lowest_set_bit, top_zeros, rotated), (2, 2, 0, 9));
     assert_eq!(rotated.rotate_right(1), final_status);
     assert_eq!(7_u8.leading_zeros(), 5);
     assert_eq!(7_u32.leading_zeros(), 29);

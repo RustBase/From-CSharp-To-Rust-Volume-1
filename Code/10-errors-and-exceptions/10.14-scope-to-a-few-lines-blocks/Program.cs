@@ -20,7 +20,8 @@ foreach (var (index, (portText, timeoutText)) in pairs.Index())
         // keep the defaults
     }
     Console.WriteLine(
-        $"    pair {index} ({portText}, {timeoutText}): {port}, {timeout}");
+        $"    pair {index} ({portText}, {timeoutText}): " +
+        $"port {port}, timeout {timeout}");
 }
 
 // Code 10.14.3

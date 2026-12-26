@@ -37,19 +37,19 @@ fn utf16_units() {
     let badge_line = "東京 🎉";
 
     // encode_utf16 gives the UTF-16 units that C# stores
-    let units = badge_line.encode_utf16().count();
-    println!("{badge_line} in UTF-16: {units} units");
-    let high = "🎉".encode_utf16().next().unwrap_or(0);
-    let low = "🎉".encode_utf16().nth(1).unwrap_or(0);
-    println!("🎉 in UTF-16: {high} and {low}");
+    let unit_count = badge_line.encode_utf16().count();
+    println!("{badge_line} in UTF-16: {unit_count} units");
+    let high_surrogate = "🎉".encode_utf16().next().unwrap_or(0);
+    let low_surrogate = "🎉".encode_utf16().nth(1).unwrap_or(0);
+    println!("🎉 in UTF-16: {high_surrogate} and {low_surrogate}");
     // half a pair can be a u16, never a char
-    match char::from_u32(high as u32) {
-        Some(half) => println!("{high} on its own: {half}"),
-        None => println!("{high} on its own: not a character"),
+    match char::from_u32(high_surrogate as u32) {
+        Some(half) => println!("{high_surrogate} on its own: {half}"),
+        None => println!("{high_surrogate} on its own: not a character"),
     }
 
     // Takeaway: 4 chars, 5 UTF-16 units, 11 bytes; the low half is no char
     assert_eq!(badge_line.chars().count(), 4);
     assert_eq!(badge_line.len(), 11);
-    assert_eq!(char::from_u32(low as u32), None);
+    assert_eq!(char::from_u32(low_surrogate as u32), None);
 }

@@ -7,18 +7,18 @@ sbyte[] readings = [12, 15, 9];
 var warmest = 0;
 
 // Index() pairs each item with its position, from 0
-foreach (var (i, t) in readings.Index())
+foreach (var (j, reading) in readings.Index())
 {
-    Console.WriteLine($"    {i}: {days[i]} {t}");
-    if (t > readings[warmest])
-        warmest = i;
+    Console.WriteLine($"    day {j}: {days[j]}, {reading} degrees");
+    if (reading > readings[warmest])
+        warmest = j;
 }
 Console.WriteLine($"warmest: {days[warmest]}");
 // a neighbor needs the index itself
-for (var i = 1; i < readings.Length; i++)
+for (var j = 1; j < readings.Length; j++)
 {
-    if (readings[i] > readings[i - 1])
-        Console.WriteLine($"    {i}: rose on {days[i]}");
+    if (readings[j] > readings[j - 1])
+        Console.WriteLine($"    day {j}: rose on {days[j]}");
 }
 
 // Code 8.11.3
@@ -28,13 +28,14 @@ byte[] wind = [5, 30];
 
 // Zip pairs items at the same position; it stops at the shorter
 // Index() after Zip numbers the pairs
-foreach (var (i, (day, w)) in weekdays.Zip(wind).Index())
-    Console.WriteLine($"    {i}: {day} wind: {w} km/h");
+foreach (var (j, (day, speed)) in weekdays.Zip(wind).Index())
+    Console.WriteLine($"    day {j}: {day}, wind {speed} km/h");
 // a third sequence is a third argument, and the tuple stays flat
-foreach (var (i, (day, t, w)) in weekdays.Zip(noon, wind).Index())
+var week = weekdays.Zip(noon, wind);
+foreach (var (j, (day, reading, speed)) in week.Index())
 {
-    if (w > 20)
-        Console.WriteLine($"    {i}: {day} windy at {t} degrees");
+    if (speed > 20)
+        Console.WriteLine($"    day {j}: {day}, windy at {reading} degrees");
 }
 
 // Watch out: Zip stops at the shorter sequence without a word

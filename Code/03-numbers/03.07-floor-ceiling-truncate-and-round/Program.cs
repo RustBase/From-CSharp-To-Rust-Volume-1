@@ -19,7 +19,7 @@
         Math.Floor(gradient),
         Math.Ceiling(gradient),
         Math.Truncate(gradient));
-    // round first, then cast
+    // floor first, then cast
     var wholeSpeed = (byte)Math.Floor(averageSpeed);
     Console.WriteLine($"whole km/h: {wholeSpeed}");
 
@@ -39,21 +39,21 @@
     var rawSpeed = 28.125;
 
     // away from zero must be asked for; the default is half to even
-    var away = MidpointRounding.AwayFromZero;
-    var firstAway = Math.Round(firstSplit, away);
+    var awayFromZero = MidpointRounding.AwayFromZero;
+    var firstAway = Math.Round(firstSplit, awayFromZero);
     var firstEven = Math.Round(firstSplit);
-    var thirdAway = Math.Round(thirdSplit, away);
+    var thirdAway = Math.Round(thirdSplit, awayFromZero);
     var thirdEven = Math.Round(thirdSplit);
     Console.WriteLine($"{firstSplit} km: round {firstAway}, ties even {firstEven}");
     Console.WriteLine($"{thirdSplit} km: round {thirdAway}, ties even {thirdEven}");
 
     // two decimals in the same call
-    var shown = Math.Round(rawSpeed, 2, away);
+    var shown = Math.Round(rawSpeed, 2, awayFromZero);
     var shownEven = Math.Round(rawSpeed, 2);
     Console.WriteLine($"speed {rawSpeed}: round {shown}, ties even {shownEven}");
 
     // Watch out: a negative half
-    if (Math.Round(-2.5, away) != -3 || Math.Round(-2.5) != -2) throw new Exception("negative half");
+    if (Math.Round(-2.5, awayFromZero) != -3 || Math.Round(-2.5) != -2) throw new Exception("negative half");
     // Watch out: Convert.ToInt32 rounds half to even
     if (Convert.ToInt32(2.5) != 2) throw new Exception("Convert.ToInt32");
 }

@@ -27,12 +27,12 @@ fn binary_and_octal() {
 fn scientific() {
     let turnover: f64 = 1234567.891;
     println!("Turnover: {turnover:.3e}");
-    let upper = format!("{turnover:.3E}");
-    println!("Upper case: {upper}");
+    let upper_case = format!("{turnover:.3E}");
+    println!("Upper case: {upper_case}");
 
     // Watch out: Rust's full form is not C#'s
     assert_eq!(format!("{turnover:e}"), "1.234567891e6");
-    assert_eq!(upper, "1.235E6");
+    assert_eq!(upper_case, "1.235E6");
     // Watch out: the bits of a float, as an integer
     assert_eq!(format!("{:x}", 1.0_f64.to_bits()), "3ff0000000000000");
 }

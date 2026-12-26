@@ -7,12 +7,10 @@ fn main() {
     let untried: Option<u8> = None;
 
     // is_some and is_none say whether there is a number
-    if attempts.is_some() {
-        println!("PX-4821 attempts recorded: yes");
-    }
-    if untried.is_none() {
-        println!("untried attempts recorded: no");
-    }
+    let recorded_word = if attempts.is_some() { "yes" } else { "no" };
+    println!("PX-4821 attempts recorded: {recorded_word}");
+    let untried_word = if untried.is_none() { "no" } else { "yes" };
+    println!("untried attempts recorded: {untried_word}");
 
     // unwrap_or_default gives the number, or the type's default, 0
     let so_far = attempts.unwrap_or_default();
@@ -43,23 +41,24 @@ fn add_one(count: u8) -> u8 {
 }
 
 fn arithmetic() {
-    let recorded: Option<u8> = Some(2);
-    let fresh: Option<u8> = None;
+    let recorded_attempts: Option<u8> = Some(2);
+    let fresh_attempts: Option<u8> = None;
 
     // map runs add_one on a number and passes None through
-    let next = recorded.map(add_one);
-    let fresh_next = fresh.map(add_one);
-    match next {
+    let next_attempt = recorded_attempts.map(add_one);
+    let fresh_next_attempt = fresh_attempts.map(add_one);
+    match next_attempt {
         Some(count) => println!("next attempt: {count}"),
         None => println!("next attempt: unknown"),
     }
-    if fresh_next.is_none() {
-        println!("fresh parcel next attempt: unknown");
+    match fresh_next_attempt {
+        Some(count) => println!("fresh parcel next attempt: {count}"),
+        None => println!("fresh parcel next attempt: unknown"),
     }
     // take the number out first to count from zero
-    let first_attempt = fresh.unwrap_or_default() + 1;
+    let first_attempt = fresh_attempts.unwrap_or_default() + 1;
     println!("fresh parcel, counting from zero: {first_attempt}");
 
     // Takeaway: Some(3) and None
-    assert_eq!((next, fresh_next), (Some(3), None));
+    assert_eq!((next_attempt, fresh_next_attempt), (Some(3), None));
 }

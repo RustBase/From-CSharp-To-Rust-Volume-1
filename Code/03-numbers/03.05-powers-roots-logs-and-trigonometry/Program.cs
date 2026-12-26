@@ -10,9 +10,9 @@
     // Math.Pow works in double, so the count is cast back
     var sequences = (ulong)Math.Pow(gears, 3);
     Console.WriteLine($"gear sequences over 3 shifts: {sequences}");
-    var many = Math.Pow(gears, 30);
-    if (many <= ulong.MaxValue)
-        Console.WriteLine($"gear sequences over 30 shifts: {(ulong)many}");
+    var manySequences = Math.Pow(gears, 30);
+    if (manySequences <= ulong.MaxValue)
+        Console.WriteLine($"gear sequences over 30 shifts: {(ulong)manySequences}");
     else
         Console.WriteLine("gear sequences over 30 shifts: too big for 64 bits");
     // the same Math.Pow for a square and for a cube root
@@ -40,9 +40,9 @@
     var angle = Math.Atan2(climb, run);
     var degrees = angle * 180.0 / Math.PI;
     Console.WriteLine($"climb angle: {degrees} degrees");
-    var natural = Math.Log(distance);
-    var digits = Math.Log10(distance);
-    Console.WriteLine($"ln of distance: {natural}, log10: {digits}");
+    var naturalLog = Math.Log(distance);
+    var base10Log = Math.Log10(distance);
+    Console.WriteLine($"ln of distance: {naturalLog}, log10: {base10Log}");
     var revolutions = (uint)(distance / (Math.PI * wheelDiameter));
     Console.WriteLine($"wheel turns: {revolutions}");
 

@@ -39,8 +39,8 @@ fn broken_bytes() {
     match std::str::from_utf8(broken) {
         Ok(text) => println!("strict decode: {text}"),
         Err(error) => {
-            let valid = error.valid_up_to();
-            println!("strict decode failed at byte {valid}");
+            let valid_length = error.valid_up_to();
+            println!("strict decode failed at byte {valid_length}");
         }
     }
     // from_utf8_lossy puts U+FFFD where the bytes are bad

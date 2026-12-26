@@ -41,11 +41,12 @@ fn weights() {
     let weight: Option<f64> = weight_text.parse::<f64>().ok();
     let bad_weight: Option<f64> = bad_weight_text.parse::<f64>().ok();
     match weight {
-        Some(kg) => println!("weight: {kg} kg"),
+        Some(kilograms) => println!("weight: {kilograms} kg"),
         None => println!("weight {weight_text}: unknown"),
     }
-    if bad_weight.is_none() {
-        println!("weight {bad_weight_text}: unknown");
+    match bad_weight {
+        Some(kilograms) => println!("weight: {kilograms} kg"),
+        None => println!("weight {bad_weight_text}: unknown"),
     }
 
     // Takeaway: Ok(2.4) becomes Some(2.4), the Err becomes None

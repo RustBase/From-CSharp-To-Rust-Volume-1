@@ -5,23 +5,23 @@
 sbyte[] readings = [12, 15, 9];
 sbyte warmest = sbyte.MinValue;
 
-// foreach reads each item: t is a copy
+// foreach reads each item: reading is a copy
 var index = 0;
-foreach (var t in readings)
+foreach (var reading in readings)
 {
-    Console.WriteLine($"    reading {index}: {t}");
-    if (t > warmest)
-        warmest = t;
+    Console.WriteLine($"    reading {index}: {reading}");
+    if (reading > warmest)
+        warmest = reading;
     index++;
 }
 Console.WriteLine($"warmest: {warmest}");
 
 // ref over a span changes each item in place
 index = 0;
-foreach (ref var t in readings.AsSpan())
+foreach (ref var reading in readings.AsSpan())
 {
-    t += 1;
-    Console.WriteLine($"    corrected {index}: {t}");
+    reading += 1;
+    Console.WriteLine($"    corrected {index}: {reading}");
     index++;
 }
 

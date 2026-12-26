@@ -19,19 +19,16 @@
         var other => throw new InvalidOperationException(
             $"unknown scheme '{other}' in the built-in table"),
     };
-}
-// Check: the table throws for a scheme it does not have
-try
-{
-    _ = CheckPort("ftp");
-    throw new Exception("no throw");
-}
-catch (InvalidOperationException)
-{
-}
 
-static ushort CheckPort(string scheme) => scheme switch
-{
-    "http" => 80,
-    _ => throw new InvalidOperationException("unknown"),
-};
+    // Check: the table throws for a scheme it does not have
+    try
+    {
+        _ = SchemePort("ftp");
+        throw new Exception("no throw");
+    }
+    catch (InvalidOperationException error)
+    {
+        if (error.Message != "unknown scheme 'ftp' in the built-in table")
+            throw new Exception("message");
+    }
+}

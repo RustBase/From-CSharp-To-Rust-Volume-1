@@ -22,7 +22,7 @@ fn main() {
     println!("ways to pay {amount} cents: {}", ways(amount));
     let computed = WAYS.read().cache_misses().unwrap_or(0);
     println!("results computed: {computed}");
-    println!("again: {}", ways(amount));
+    println!("ways to pay {amount} cents again: {}", ways(amount));
     let computed = WAYS.read().cache_misses().unwrap_or(0);
     println!("results computed: {computed}");
 

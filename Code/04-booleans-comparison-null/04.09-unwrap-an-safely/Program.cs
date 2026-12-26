@@ -46,16 +46,16 @@ try
 catch (System.Runtime.CompilerServices.SwitchExpressionException) { }
 
 // Code 4.9.3
-byte? recorded = 2;
-byte? fresh = null;
+byte? recordedAttempts = 2;
+byte? missingAttempts = null;
 
 // the right side of ?? runs only when the left side is null
-var firstAttempt = fresh ?? NextSlot();
-var known = recorded ?? NextSlot();
-Console.WriteLine($"first attempt: {firstAttempt}, known: {known}");
+var newCount = missingAttempts ?? DepotCount();
+var knownCount = recordedAttempts ?? DepotCount();
+Console.WriteLine($"new parcel: {newCount}, PX-4821: {knownCount}");
 
-static byte NextSlot()
+static byte DepotCount()
 {
-    Console.WriteLine("looking up the next slot");
-    return 1;
+    Console.WriteLine("asking the depot for the count");
+    return 0;
 }

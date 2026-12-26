@@ -3,12 +3,12 @@
 
 // Code 7.9.2
 fn main() {
-    let id = "TCK-00042";
+    let ticket_id = "TCK-00042";
     let wide = '３';
     let half = '½';
 
     // chars().next() gives the first character, if there is one
-    let first = id.chars().next().unwrap_or(' ');
+    let first = ticket_id.chars().next().unwrap_or(' ');
     let letter = first.is_alphabetic();
     println!("{first} is a letter: {}", if letter { "yes" } else { "no" });
     let upper = first.is_uppercase();
@@ -45,13 +45,13 @@ fn number_check() {
 
     // is_ok keeps only whether parse worked
     let typed_ok = typed.parse::<u8>().is_ok();
-    println!("[{typed}] priority: {}", if typed_ok { "yes" } else { "no" });
+    println!("[{typed}] is a byte: {}", if typed_ok { "yes" } else { "no" });
     let padded_ok = padded.trim().parse::<u8>().is_ok();
-    println!("[{padded}] priority: {}", if padded_ok { "yes" } else { "no" });
+    println!("[{padded}] is a byte: {}", if padded_ok { "yes" } else { "no" });
     let word_ok = word.parse::<u8>().is_ok();
-    println!("[{word}] priority: {}", if word_ok { "yes" } else { "no" });
+    println!("[{word}] is a byte: {}", if word_ok { "yes" } else { "no" });
     let big_ok = big.parse::<u8>().is_ok();
-    println!("[{big}] priority: {}", if big_ok { "yes" } else { "no" });
+    println!("[{big}] is a byte: {}", if big_ok { "yes" } else { "no" });
     // all asks the test of every character, like LINQ's All
     let digits = big.chars().all(is_digit);
     println!("[{big}] digits only: {}", if digits { "yes" } else { "no" });

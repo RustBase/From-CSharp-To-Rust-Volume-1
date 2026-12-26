@@ -49,8 +49,8 @@ Console.WriteLine($"shares: {rounded} + {rounded} + {lastShare} = {check}");
 var halfCent = 4.125m;
 var toEven = Math.Round(halfCent, 2);
 var mode = MidpointRounding.AwayFromZero;
-var away = Math.Round(halfCent, 2, mode);
-Console.WriteLine($"{halfCent} rounds to {toEven}, or {away} away from zero");
+var halfUp = Math.Round(halfCent, 2, mode);
+Console.WriteLine($"{halfCent} rounds to {toEven}, or {halfUp} away from zero");
 
 // Takeaway: the scale is kept, and 28 places after a division
 if (fee.Scale != 2 || cents.Scale != 2 || share.Scale != 28)

@@ -5,16 +5,18 @@
 fn main() {
     let reading = ("rain", 4.5);
     let text = match reading {
-        ("rain", mm) if mm > 0.0 => format!("rain: {mm} mm"),
+        ("rain", millimeters) if millimeters > 0.0 => {
+            format!("rain: {millimeters} mm")
+        }
         ("rain", _) => String::from("rain: dry"),
-        ("temp", degrees) => format!("temperature: {degrees} degrees"),
+        ("temperature", degrees) => format!("temperature: {degrees} degrees"),
         _ => String::from("unknown reading"),
     };
     println!("reading: {text}");
 
     // Takeaway: a dry gauge takes the second arm
     let dry = match ("rain", 0.0) {
-        ("rain", mm) if mm > 0.0 => "wet",
+        ("rain", millimeters) if millimeters > 0.0 => "wet",
         ("rain", _) => "dry",
         _ => "other",
     };

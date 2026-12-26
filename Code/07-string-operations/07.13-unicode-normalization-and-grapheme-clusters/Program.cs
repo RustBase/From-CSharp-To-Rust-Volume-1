@@ -13,8 +13,8 @@ Console.WriteLine($"as typed, equal: {(same ? "yes" : "no")}");
 var normalized = typed.Normalize();
 var equal = normalized == stored;
 Console.WriteLine($"after NFC, equal: {(equal ? "yes" : "no")}");
-var composed = typed.IsNormalized();
-Console.WriteLine($"typed is NFC: {(composed ? "yes" : "no")}");
+var isComposed = typed.IsNormalized();
+Console.WriteLine($"typed is NFC: {(isComposed ? "yes" : "no")}");
 
 // Watch out: FormD takes プ apart again
 if (stored.Normalize(System.Text.NormalizationForm.FormD) != typed)
@@ -26,12 +26,16 @@ var family = "👨‍👩‍👧";
 var flag = "🇯🇵";
 
 // StringInfo counts what a reader sees
-var points = word.EnumerateRunes().Count();
-var seen = new System.Globalization.StringInfo(word).LengthInTextElements;
-Console.WriteLine($"word: {points} code points, {seen} graphemes");
-var units = family.Length;
-var people = new System.Globalization.StringInfo(family).LengthInTextElements;
-Console.WriteLine($"family: {units} UTF-16 units, {people} grapheme");
+var codePoints = word.EnumerateRunes().Count();
+var wordGraphemes =
+    new System.Globalization.StringInfo(word).LengthInTextElements;
+Console.WriteLine($"word: {codePoints} code points, {wordGraphemes} graphemes");
+var familyUnits = family.Length;
+var familyGraphemes =
+    new System.Globalization.StringInfo(family).LengthInTextElements;
+Console.WriteLine(
+    $"family: {familyUnits} UTF-16 units, {familyGraphemes} grapheme");
 var flagUnits = flag.Length;
-var flags = new System.Globalization.StringInfo(flag).LengthInTextElements;
-Console.WriteLine($"flag: {flagUnits} UTF-16 units, {flags} grapheme");
+var flagGraphemes =
+    new System.Globalization.StringInfo(flag).LengthInTextElements;
+Console.WriteLine($"flag: {flagUnits} UTF-16 units, {flagGraphemes} grapheme");

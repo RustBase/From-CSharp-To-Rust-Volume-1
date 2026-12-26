@@ -18,8 +18,8 @@
     double turnover = 1234567.891;
     // a custom format matches Rust's {:.3e}
     Console.WriteLine($"Turnover: {turnover.ToString("0.000e0")}");
-    var upper = turnover.ToString("0.000E0");
-    Console.WriteLine($"Upper case: {upper}");
+    var upperCase = turnover.ToString("0.000E0");
+    Console.WriteLine($"Upper case: {upperCase}");
 }
 // Check: the Watch out claims about C#
 if (1234567.891.ToString("E") != "1.234568E+006") throw new Exception("E");

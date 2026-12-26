@@ -12,19 +12,19 @@ fn main() {
     let view: &str = full_name.as_str();
     // one whole character, 4 bytes
     let seat: char = 'B';
-    let initial: char = 'あ';
+    let kana: char = 'あ';
     let rare: char = '𠮷';
     println!("attendee: {attendee}");
     println!("full name: {full_name}");
     println!("view: {view}");
-    println!("seat: {seat}, initial: {initial}, rare: {rare}");
+    println!("seat: {seat}, kana: {kana}, rare: {rare}");
 
     // Takeaway: as_str points at the String's own bytes
     assert_eq!(view.as_ptr(), full_name.as_ptr());
     // Takeaway: a char is 4 bytes; in UTF-8 the sizes differ
     assert_eq!(std::mem::size_of::<char>(), 4);
     assert_eq!(
-        (seat.len_utf8(), initial.len_utf8(), rare.len_utf8()),
+        (seat.len_utf8(), kana.len_utf8(), rare.len_utf8()),
         (1, 3, 4)
     );
     // Watch out: a &str copies, a String moves

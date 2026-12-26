@@ -7,10 +7,10 @@ fn main() {
     let mut letters: u8 = 0;
 
     // chars() hands out one Unicode character at a time
-    for (index, c) in label.chars().enumerate() {
-        let letter = c.is_alphabetic();
+    for (index, ch) in label.chars().enumerate() {
+        let letter = ch.is_alphabetic();
         let answer = if letter { "yes" } else { "no" };
-        println!("    char {index}: [{c}] letter: {answer}");
+        println!("    char {index}: [{ch}] letter: {answer}");
         if letter {
             letters += 1;
         }
@@ -35,9 +35,9 @@ fn bytes() {
     let mut outside_ascii: u8 = 0;
 
     // bytes() hands out the UTF-8 bytes the text is stored as
-    for (index, b) in sign.bytes().enumerate() {
-        println!("    byte {index}: {b:x}");
-        if b > 127 {
+    for (index, utf8_byte) in sign.bytes().enumerate() {
+        println!("    byte {index}: {utf8_byte:x}");
+        if utf8_byte > 127 {
             outside_ascii += 1;
         }
     }

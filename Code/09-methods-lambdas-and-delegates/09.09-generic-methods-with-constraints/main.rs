@@ -4,13 +4,13 @@
 // Code 9.9.2
 // T: PartialOrd + Copy is where T : IComparable<T>, plus "can be copied"
 fn largest<T: PartialOrd + Copy>(items: &[T]) -> T {
-    let mut max = items[0];
+    let mut maximum = items[0];
     for &item in items {
-        if item > max {
-            max = item;
+        if item > maximum {
+            maximum = item;
         }
     }
-    max
+    maximum
 }
 
 fn main() {
@@ -34,13 +34,13 @@ fn largest_ref<T>(items: &[T]) -> &T
 where
     T: PartialOrd,
 {
-    let mut max = &items[0];
+    let mut maximum = &items[0];
     for item in items {
-        if item > max {
-            max = item;
+        if item > maximum {
+            maximum = item;
         }
     }
-    max
+    maximum
 }
 
 fn names() {

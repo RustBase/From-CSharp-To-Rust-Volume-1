@@ -21,8 +21,8 @@ fn main() {
     // Takeaway: the block's value lives on after its helper is gone
     assert_eq!(feels_like, 23.5);
     // Takeaway: every branch is checked, and the other one gives its value
-    let dry: u8 = 40;
-    let dry_band = if dry > 60 { "humid" } else { "dry" };
+    let dry_humidity: u8 = 40;
+    let dry_band = if dry_humidity > 60 { "humid" } else { "dry" };
     assert_eq!(dry_band, "dry");
     assert_eq!(band, "humid");
 

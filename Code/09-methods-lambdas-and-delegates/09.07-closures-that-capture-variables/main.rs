@@ -46,7 +46,7 @@ fn return_closures() {
 // Code 9.7.6
 fn rule_for(hour: u8) -> Box<dyn Fn(u32) -> u32> {
     let percent: u8 = 10;
-    if hour >= 15 && hour < 17 {
+    if (15..17).contains(&hour) {
         Box::new(|price| price - 50)
     } else {
         Box::new(move |price| price - price * u32::from(percent) / 100)
@@ -55,7 +55,7 @@ fn rule_for(hour: u8) -> Box<dyn Fn(u32) -> u32> {
 
 fn store_closures() {
     let rules: [Box<dyn Fn(u32) -> u32>; 2] = [rule_for(15), rule_for(10)];
-    for index in 0..rules.len() {
-        println!("    rule {index}: latte {}", rules[index](340));
+    for (index, rule) in rules.iter().enumerate() {
+        println!("    rule {index}: latte {}", rule(340));
     }
 }

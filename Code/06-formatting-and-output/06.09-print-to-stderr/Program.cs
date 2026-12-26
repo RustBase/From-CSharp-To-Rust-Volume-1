@@ -4,12 +4,12 @@
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 6.9.1
 var customer = "喫茶さくら";
-uint number = 42;
+uint invoiceNumber = 42;
 var vatNumber = "";
 byte linesChecked = 3;
 
 // the invoice is the result: stdout
-Console.WriteLine($"Invoice {number:D5} for {customer}");
+Console.WriteLine($"Invoice {invoiceNumber:D5} for {customer}");
 Console.WriteLine($"row: {"Beans",-10}{3,3}{12.5,8:F2}");
 Console.WriteLine($"row: {"Filters",-10}{10,3}{0.35,8:F2}");
 Console.WriteLine($"row: {"Grinder",-10}{1,3}{149.0,8:F2}");

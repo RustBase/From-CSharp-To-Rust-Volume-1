@@ -5,9 +5,9 @@
 fn main() {
     let readings: [i8; 3] = [12, 15, 9];
 
-    // 0..len counts 0, 1, 2: the end is left out, as with i < Length
-    for i in 0..readings.len() {
-        println!("    hour {i}: {}", readings[i]);
+    // 0..len counts 0, 1, 2: the end is left out, as with j < Length
+    for j in 0..readings.len() {
+        println!("    hour {j}: {}", readings[j]);
     }
     // 6..=18 includes 18, as with hour <= 18
     for hour in 6..=18_u8 {
@@ -45,8 +45,8 @@ fn countdown() {
         println!("    self-check at {hour}");
     }
     // iter() is the method version of &morning, which rev() can follow
-    for (hour, t) in morning.iter().enumerate().rev() {
-        println!("    newest first, hour {hour}: {t}");
+    for (hour, reading) in morning.iter().enumerate().rev() {
+        println!("    newest first, hour {hour}: {reading}");
     }
 
     // Watch out: (0..5).rev() starts at 4

@@ -51,9 +51,9 @@ fn roots_and_logs() {
     let angle = climb.atan2(run);
     let degrees = angle * 180.0 / PI;
     println!("climb angle: {degrees} degrees");
-    let natural = distance.ln();
-    let digits = distance.log10();
-    println!("ln of distance: {natural}, log10: {digits}");
+    let natural_log = distance.ln();
+    let base10_log = distance.log10();
+    println!("ln of distance: {natural_log}, log10: {base10_log}");
     let revolutions = (distance / (PI * wheel_diameter)) as u32;
     println!("wheel turns: {revolutions}");
 
@@ -68,5 +68,5 @@ fn roots_and_logs() {
     assert_eq!(0.0_f64.ln(), f64::NEG_INFINITY);
     // Watch out: isqrt on an integer
     assert_eq!(640_u32.isqrt(), 25);
-    assert_eq!(distance.log(10.0).floor(), digits.floor());
+    assert_eq!(distance.log(10.0).floor(), base10_log.floor());
 }

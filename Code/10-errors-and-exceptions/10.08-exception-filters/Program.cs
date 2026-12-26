@@ -35,8 +35,8 @@ static string LoadSettings(string path, bool allowDefaults)
 {
     try
     {
-        var text = File.ReadAllText(path);
-        return $"read {text.Split('\n').Length} lines";
+        var lines = File.ReadAllLines(path);
+        return $"read {lines.Length} lines";
     }
     // the filter reads a variable, not the exception
     catch (FileNotFoundException) when (allowDefaults)

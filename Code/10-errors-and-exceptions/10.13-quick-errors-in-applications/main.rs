@@ -59,7 +59,7 @@ fn chains() {
     if let Err(error) = load_port("settings.missing") {
         // downcast_ref finds the io::Error inside the chain
         let io_error = error.downcast_ref::<std::io::Error>();
-        if io_error.is_some_and(|io| io.kind() == NotFound) {
+        if io_error.is_some_and(|cause| cause.kind() == NotFound) {
             println!("settings.missing: {error} (file not found)");
         }
     }

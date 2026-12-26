@@ -17,8 +17,9 @@ Console.WriteLine($"capitalized: {name}");
 // Watch out: ToUpperInvariant keeps ﬁ as one char
 if (char.ToUpperInvariant('ﬁ') != 'ﬁ') throw new Exception("expected ﬁ");
 // Watch out: swap case is a Select over the characters
-var swapped = string.Concat("John Smith".Select(c =>
-    char.IsUpper(c) ? char.ToLowerInvariant(c) : char.ToUpperInvariant(c)));
+var swapped = string.Concat("John Smith".Select(ch =>
+    char.IsUpper(ch)
+        ? char.ToLowerInvariant(ch) : char.ToUpperInvariant(ch)));
 if (swapped != "jOHN sMITH") throw new Exception("expected jOHN sMITH");
 
 // Code 7.10.3

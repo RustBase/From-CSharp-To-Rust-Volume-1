@@ -46,8 +46,8 @@ fn reach_through() {
     println!("phone length: {length}, missing: {missing_length}");
 
     // and_then, for a step that may itself give None
-    let local = phone.and_then(local_number).unwrap_or("none");
-    println!("local number: {local}");
+    let local_part = phone.and_then(local_number).unwrap_or("none");
+    println!("local number: {local_part}");
 
     // Takeaway: map gives an Option<usize>, None passes through
     assert_eq!(phone.map(str::len), Some(16_usize));

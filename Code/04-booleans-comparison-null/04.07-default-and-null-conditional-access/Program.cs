@@ -38,8 +38,8 @@ var missingLength = noPhone?.Length ?? 0;
 Console.WriteLine($"phone length: {length}, missing: {missingLength}");
 
 // ?. works on members only, so a step of our own needs a test
-var local = (phone is null ? null : LocalNumber(phone)) ?? "none";
-Console.WriteLine($"local number: {local}");
+var localPart = (phone is null ? null : LocalNumber(phone)) ?? "none";
+Console.WriteLine($"local number: {localPart}");
 
 static string? LocalNumber(string phone) =>
     phone.StartsWith("+351 ") ? phone["+351 ".Length..] : null;

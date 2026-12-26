@@ -15,7 +15,8 @@ fn main() {
         })();
         let (port, timeout) = config.unwrap_or((8080, 30));
         println!(
-            "    pair {index} ({port_text}, {timeout_text}): {port}, {timeout}"
+            "    pair {index} ({port_text}, {timeout_text}): \
+             port {port}, timeout {timeout}"
         );
     }
 

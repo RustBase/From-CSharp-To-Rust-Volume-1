@@ -8,20 +8,20 @@ ReadOnlySpan<byte> prefix = "RM"u8;
 var prefixBytes = prefix.ToArray();
 Console.WriteLine($"prefix RM as bytes: [{string.Join(", ", prefixBytes)}]");
 var prefixLength = prefix.Length;
-var first = prefix[0];
-Console.WriteLine($"length: {prefixLength}, first byte: {first}");
+var firstByte = prefix[0];
+Console.WriteLine($"length: {prefixLength}, first byte: {firstByte}");
 
 // a cast gives one byte
-var letter = (byte)'R';
-Console.WriteLine($"byte for R: {letter}");
+var letterByte = (byte)'R';
+Console.WriteLine($"byte for R: {letterByte}");
 
 // a u8 literal takes any text and encodes it as UTF-8
-ReadOnlySpan<byte> city = "東京"u8;
-var cityBytes = city.ToArray();
+ReadOnlySpan<byte> cityUtf8 = "東京"u8;
+var cityBytes = cityUtf8.ToArray();
 Console.WriteLine($"東京 as UTF-8: [{string.Join(", ", cityBytes)}]");
 
 // Takeaway: the same bytes as Encoding.UTF8.GetBytes
-if (!city.SequenceEqual(System.Text.Encoding.UTF8.GetBytes("東京")))
+if (!cityUtf8.SequenceEqual(System.Text.Encoding.UTF8.GetBytes("東京")))
     throw new Exception("expected the UTF-8 bytes");
 // Watch out: printing a byte[] prints its type name
 if (prefixBytes.ToString() != "System.Byte[]")

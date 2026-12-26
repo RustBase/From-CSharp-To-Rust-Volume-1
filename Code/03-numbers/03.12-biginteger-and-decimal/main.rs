@@ -62,8 +62,8 @@ fn decimals() {
     let half_cent = Decimal::new(4125, 3);
     let to_even = half_cent.round_dp(2);
     let mode = RoundingStrategy::MidpointAwayFromZero;
-    let away = half_cent.round_dp_with_strategy(2, mode);
-    println!("{half_cent} rounds to {to_even}, or {away} away from zero");
+    let half_up = half_cent.round_dp_with_strategy(2, mode);
+    println!("{half_cent} rounds to {to_even}, or {half_up} away from zero");
 
     // Takeaway: the scale is kept, and 28 places after a division
     assert_eq!(fee.scale(), 2);

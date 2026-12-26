@@ -15,8 +15,9 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 7.4.3
 {
     var subject = "Printer on floor 3 not working!!";
-    var at = subject.IndexOf('!');
-    var firstOnly = at < 0 ? subject : subject.Remove(at, 1).Insert(at, "?");
+    var position = subject.IndexOf('!');
+    var firstOnly = position < 0
+        ? subject : subject.Remove(position, 1).Insert(position, "?");
     Console.WriteLine($"first only: {firstOnly}");
     var noMatch = subject.Replace("scanner", "copier");
     Console.WriteLine($"no match: {noMatch}");

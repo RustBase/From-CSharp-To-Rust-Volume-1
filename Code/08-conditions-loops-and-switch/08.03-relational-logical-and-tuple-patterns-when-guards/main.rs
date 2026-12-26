@@ -47,8 +47,8 @@ fn warning() {
         (..=0, _) => String::from("frost"),
         (_, 60..) => String::from("storm"),
         (30.., _) => String::from("heat"),
-        (temp, speed @ 40..60) if speed > 2 * temp => {
-            format!("wind chill, {speed} km/h at {temp} degrees")
+        (degrees, speed @ 40..60) if speed > 2 * degrees => {
+            format!("wind chill, {speed} km/h at {degrees} degrees")
         }
         _ => String::from("none"),
     };

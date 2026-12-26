@@ -33,8 +33,8 @@
         (<= 0, _) => "frost",
         (_, >= 60) => "storm",
         (>= 30, _) => "heat",
-        (var temp, >= 40 and < 60 and var speed) when speed > 2 * temp
-            => $"wind chill, {speed} km/h at {temp} degrees",
+        (var degrees, >= 40 and < 60 and var speed) when speed > 2 * degrees
+            => $"wind chill, {speed} km/h at {degrees} degrees",
         _ => "none",
     };
     Console.WriteLine($"warning: {warning}");

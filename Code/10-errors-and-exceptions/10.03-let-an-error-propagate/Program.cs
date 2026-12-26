@@ -42,7 +42,7 @@ catch (OverflowException)
     {
         try
         {
-            var port = ReadPortText(lines[index]);
+            var port = ReadPortWithMessage(lines[index]);
             Console.WriteLine($"    line {index}: port {port}");
         }
         catch (ArgumentException error)
@@ -51,7 +51,7 @@ catch (OverflowException)
         }
     }
 
-    static ushort ReadPortText(string line)
+    static ushort ReadPortWithMessage(string line)
     {
         var parts = line.Split('=', 2);
         if (parts.Length != 2)

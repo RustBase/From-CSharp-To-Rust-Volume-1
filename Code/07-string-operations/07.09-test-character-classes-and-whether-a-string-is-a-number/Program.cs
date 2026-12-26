@@ -3,12 +3,12 @@
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 // Code 7.9.1
-var id = "TCK-00042";
+var ticketId = "TCK-00042";
 var wide = '３';
 var half = '½';
 
 // a string indexes like an array of char
-var first = id[0];
+var first = ticketId[0];
 var letter = char.IsLetter(first);
 Console.WriteLine($"{first} is a letter: {(letter ? "yes" : "no")}");
 var upper = char.IsUpper(first);
@@ -38,13 +38,13 @@ var big = "300";
 
 // TryParse with out _ keeps only whether it worked
 var typedOk = byte.TryParse(typed, out _);
-Console.WriteLine($"[{typed}] priority: {(typedOk ? "yes" : "no")}");
+Console.WriteLine($"[{typed}] is a byte: {(typedOk ? "yes" : "no")}");
 var paddedOk = byte.TryParse(padded, out _);
-Console.WriteLine($"[{padded}] priority: {(paddedOk ? "yes" : "no")}");
+Console.WriteLine($"[{padded}] is a byte: {(paddedOk ? "yes" : "no")}");
 var wordOk = byte.TryParse(word, out _);
-Console.WriteLine($"[{word}] priority: {(wordOk ? "yes" : "no")}");
+Console.WriteLine($"[{word}] is a byte: {(wordOk ? "yes" : "no")}");
 var bigOk = byte.TryParse(big, out _);
-Console.WriteLine($"[{big}] priority: {(bigOk ? "yes" : "no")}");
+Console.WriteLine($"[{big}] is a byte: {(bigOk ? "yes" : "no")}");
 // All asks the test of every character
 var digits = big.All(char.IsAsciiDigit);
 Console.WriteLine($"[{big}] digits only: {(digits ? "yes" : "no")}");

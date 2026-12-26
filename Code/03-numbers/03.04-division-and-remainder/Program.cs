@@ -8,17 +8,17 @@
     short lowestPoint = -12;
 
     // both sides are integers: the fraction is dropped
-    var wholeKm = distance / 1000;
+    var wholeKilometers = distance / 1000;
     var minutes = movingTime / 60;
     var steps = lowestPoint / 5;
-    Console.WriteLine($"whole km: {wholeKm}, minutes: {minutes}");
+    Console.WriteLine($"whole km: {wholeKilometers}, minutes: {minutes}");
     Console.WriteLine($"lowest point / 5: {steps}");
 
     // C# widens distance to a double for 1000.0
-    var km = distance / 1000.0;
+    var distanceKm = distance / 1000.0;
     var hours = movingTime / 3600.0;
-    var averageSpeed = km / hours;
-    Console.WriteLine($"{km} km in {hours} h: {averageSpeed} km/h");
+    var averageSpeed = distanceKm / hours;
+    Console.WriteLine($"{distanceKm} km in {hours} h: {averageSpeed} km/h");
 
     // Watch out: convert after dividing and the fraction is already gone
     if ((double)(distance / 1000) != 42.0) throw new Exception("convert first");
@@ -27,7 +27,7 @@
     var threw = false;
     try { Console.WriteLine(distance / laps); }
     catch (DivideByZeroException) { threw = true; }
-    if (!threw || !double.IsPositiveInfinity(km / 0.0)) throw new Exception("divide by zero");
+    if (!threw || !double.IsPositiveInfinity(distanceKm / 0.0)) throw new Exception("divide by zero");
 }
 
 // Code 3.4.3
@@ -36,8 +36,8 @@
     short lowestPoint = -12;
 
     // DivRem gives the quotient and the remainder together
-    var (hours, rest) = Math.DivRem(movingTime, 3600);
-    var (minutes, seconds) = Math.DivRem(rest, 60);
+    var (hours, remainingSeconds) = Math.DivRem(movingTime, 3600);
+    var (minutes, seconds) = Math.DivRem(remainingSeconds, 60);
     Console.WriteLine($"moving time: {hours} h {minutes} min {seconds} s");
     var (quotient, remainder) = Math.DivRem(lowestPoint, (short)5);
     Console.WriteLine($"-12 / 5 = {quotient} remainder {remainder}");

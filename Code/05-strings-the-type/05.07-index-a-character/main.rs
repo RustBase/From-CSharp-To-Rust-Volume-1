@@ -23,11 +23,11 @@ fn main() {
 // Code 5.7.4
 fn nth_character() {
     let sign = "Rust 東京";
-    let fifth: char = sign.chars().nth(5).unwrap_or('?');
-    let sixth: char = sign.chars().nth(6).unwrap_or('?');
-    println!("index 5: {fifth}, index 6: {sixth}");
+    let sixth: char = sign.chars().nth(5).unwrap_or('?');
+    let seventh: char = sign.chars().nth(6).unwrap_or('?');
+    println!("index 5: {sixth}, index 6: {seventh}");
     match sign.chars().nth(10) {
-        Some(far) => println!("index 10: {far}"),
+        Some(past_end) => println!("index 10: {past_end}"),
         None => println!("index 10: none"),
     }
 }
@@ -36,8 +36,8 @@ fn nth_character() {
 fn bytes() {
     let sign = "Rust 東京";
     let first_byte: u8 = sign.as_bytes()[0];
-    let byte_5: u8 = sign.as_bytes()[5];
-    println!("byte 0: {first_byte}, byte 5: {byte_5}");
+    let sixth_byte: u8 = sign.as_bytes()[5];
+    println!("byte 0: {first_byte}, byte 5: {sixth_byte}");
 
     // Watch out: 東 is three bytes, and get gives None past the end
     assert_eq!(&sign.as_bytes()[5..8], "東".as_bytes());

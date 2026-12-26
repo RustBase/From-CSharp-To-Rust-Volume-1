@@ -9,8 +9,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
     Console.WriteLine($"pad right: [{ticketId.PadRight(12, '.')}]");
     Console.WriteLine($"pad left: [{status.PadLeft(8)}]");
     // centered by hand
-    var left = (10 + status.Length) / 2;
-    Console.WriteLine($"center: [{status.PadLeft(left).PadRight(10)}]");
+    var leftWidth = (10 + status.Length) / 2;
+    Console.WriteLine($"center: [{status.PadLeft(leftWidth).PadRight(10)}]");
     var inProgress = "対応中";
     Console.WriteLine($"pad left: [{inProgress.PadLeft(8)}]");
     var padded = status.PadLeft(8);
@@ -20,8 +20,8 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
 {
     var status = "open";
     var width = 12;
-    var starLeft = (width + status.Length) / 2;
-    var stars = status.PadLeft(starLeft, '*').PadRight(width, '*');
+    var starLeftWidth = (width + status.Length) / 2;
+    var stars = status.PadLeft(starLeftWidth, '*').PadRight(width, '*');
     Console.WriteLine($"stars: [{stars}]");
 }
 // Check: the Watch out claims about C#

@@ -14,8 +14,8 @@ fn main() {
     println!("effort is at least 0 and below 1: {effort_ok}");
 
     // that generator, kept in a variable; mut, as each draw changes it
-    let mut rng = rand::rng();
-    let tomorrow: u8 = rng.random_range(1..=6);
+    let mut generator = rand::rng();
+    let tomorrow: u8 = generator.random_range(1..=6);
     let tomorrow_ok = if tomorrow >= 1 && tomorrow <= 6 { "yes" } else { "no" };
     println!("tomorrow's route is between 1 and 6: {tomorrow_ok}");
 
@@ -24,7 +24,7 @@ fn main() {
     assert!(effort >= 0.0 && effort < 1.0);
     assert!(tomorrow >= 1 && tomorrow <= 6);
     // Watch out: 1..6 leaves the 6 out, like Next(1, 6)
-    let below_six: u8 = rng.random_range(1..6);
+    let below_six: u8 = generator.random_range(1..6);
     assert!(below_six >= 1 && below_six <= 5);
     // Watch out: an empty range is an error
     assert!(rand::distr::Uniform::new(7_u8, 1).is_err());

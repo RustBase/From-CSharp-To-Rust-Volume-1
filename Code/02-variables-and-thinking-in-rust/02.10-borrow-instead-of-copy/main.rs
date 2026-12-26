@@ -17,9 +17,9 @@ fn main() {
     println!("after the edit: {note}");
 
     // Takeaway: the two readers looked at one text
-    let reader_a = &note;
-    let reader_b = &note;
-    assert!(std::ptr::eq(reader_a, reader_b));
+    let first_reader = &note;
+    let second_reader = &note;
+    assert!(std::ptr::eq(first_reader, second_reader));
     assert_eq!(note, "Mary: clear sky, 21.5 C");
 
     // Watch out: a number changes through &mut with *

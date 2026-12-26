@@ -7,10 +7,10 @@ byte low = 0;
 byte index = 0;
 
 // TryDequeue gives false once the queue is empty
-while (parts.TryDequeue(out var p))
+while (parts.TryDequeue(out var piece))
 {
-    Console.WriteLine($"    status {index}: {p}");
-    if (p == "low")
+    Console.WriteLine($"    status {index}: {piece}");
+    if (piece == "low")
         low++;
     index++;
 }
@@ -19,8 +19,8 @@ Console.WriteLine($"low battery reports: {low}");
 // Watch out: Stack.TryPop takes from the end
 var codes = new Stack<char>("OLK");
 var popped = "";
-while (codes.TryPop(out var c))
-    popped += c;
+while (codes.TryPop(out var ch))
+    popped += ch;
 if (popped != "KLO") throw new Exception("expected KLO");
 
 // Code 8.13.3
@@ -33,5 +33,5 @@ if (fields.TryDequeue(out var station))
 while (fields.TryDequeue(out var status))
 {
     count++;
-    Console.WriteLine($"    {count}. {status}");
+    Console.WriteLine($"    status {count}: {status}");
 }

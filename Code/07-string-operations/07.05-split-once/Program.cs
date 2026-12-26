@@ -33,8 +33,9 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
     var queue = "queue:it:printers";
     var halves = queue.Split(':', 2);
     Console.WriteLine($"split once: {halves[0]} | {halves[1]}");
-    var cut = queue.LastIndexOf(':');
-    Console.WriteLine($"split at last: {queue[..cut]} | {queue[(cut + 1)..]}");
+    var lastColon = queue.LastIndexOf(':');
+    Console.WriteLine(
+        $"split at last: {queue[..lastColon]} | {queue[(lastColon + 1)..]}");
     var bare = "open";
     if (bare.Split(':', 2).Length == 1)
         Console.WriteLine($"no separator in {bare}");

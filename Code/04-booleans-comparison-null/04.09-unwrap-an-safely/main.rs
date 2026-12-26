@@ -33,20 +33,20 @@ fn main() {
 }
 
 // Code 4.9.4
-fn next_slot() -> u8 {
-    println!("looking up the next slot");
-    1
+fn depot_count() -> u8 {
+    println!("asking the depot for the count");
+    0
 }
 
 fn lazy_default() {
-    let recorded: Option<u8> = Some(2);
-    let fresh: Option<u8> = None;
+    let recorded_attempts: Option<u8> = Some(2);
+    let missing_attempts: Option<u8> = None;
 
-    // unwrap_or_else calls next_slot only when the value is missing
-    let first_attempt = fresh.unwrap_or_else(next_slot);
-    let known = recorded.unwrap_or_else(next_slot);
-    println!("first attempt: {first_attempt}, known: {known}");
+    // unwrap_or_else calls depot_count only when the value is missing
+    let new_count = missing_attempts.unwrap_or_else(depot_count);
+    let known_count = recorded_attempts.unwrap_or_else(depot_count);
+    println!("new parcel: {new_count}, PX-4821: {known_count}");
 
-    // Takeaway: next_slot ran once, for the None
-    assert_eq!((first_attempt, known), (1, 2));
+    // Takeaway: depot_count ran once, for the None
+    assert_eq!((new_count, known_count), (0, 2));
 }

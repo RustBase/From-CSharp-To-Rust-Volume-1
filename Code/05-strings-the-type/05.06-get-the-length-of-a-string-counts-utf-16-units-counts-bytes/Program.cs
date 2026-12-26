@@ -35,10 +35,11 @@ Console.OutputEncoding = System.Text.Encoding.UTF8;
     for (var index = 0; index < fields.Length; index++)
     {
         var field = fields[index];
-        var units = field.Length;
-        var bytes = utf8.GetByteCount(field);
-        var chars = field.EnumerateRunes().Count();
-        var counts = $"UTF-16 {units}, bytes {bytes}, characters {chars}";
+        var unitCount = field.Length;
+        var byteCount = utf8.GetByteCount(field);
+        var charCount = field.EnumerateRunes().Count();
+        var counts =
+            $"UTF-16 {unitCount}, bytes {byteCount}, characters {charCount}";
         Console.WriteLine($"    field {index}: {field}: {counts}");
     }
 }

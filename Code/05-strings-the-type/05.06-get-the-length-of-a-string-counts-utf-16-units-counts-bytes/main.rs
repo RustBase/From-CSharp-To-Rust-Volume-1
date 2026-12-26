@@ -42,11 +42,12 @@ fn every_field() {
     let fields = ["Mary", "東京", "Rust Meetup"];
     for index in 0..fields.len() {
         let field = fields[index];
-        let units = field.encode_utf16().count();
-        let bytes = field.len();
-        let chars = field.chars().count();
-        let counts =
-            format!("UTF-16 {units}, bytes {bytes}, characters {chars}");
+        let unit_count = field.encode_utf16().count();
+        let byte_count = field.len();
+        let char_count = field.chars().count();
+        let counts = format!(
+            "UTF-16 {unit_count}, bytes {byte_count}, characters {char_count}"
+        );
         println!("    field {index}: {field}: {counts}");
     }
 }

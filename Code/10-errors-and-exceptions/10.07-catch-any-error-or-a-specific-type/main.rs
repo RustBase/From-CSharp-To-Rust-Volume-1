@@ -40,7 +40,7 @@ use std::io;
 
 fn one_call() {
     match fs::read_to_string("settings.missing") {
-        Ok(text) => println!("read {} bytes", text.len()),
+        Ok(_) => println!("settings file read"),
         Err(error) => match error.kind() {
             io::ErrorKind::NotFound => println!("settings file not found"),
             _ => println!("settings file could not be read"),
