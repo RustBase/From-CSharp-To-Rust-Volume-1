@@ -1,0 +1,39 @@
+// Copyright (c) 2026 ToRust
+// SPDX-License-Identifier: MIT
+
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+// Code 8.9.1
+var label = "丘 ☀";
+byte letters = 0;
+
+// foreach hands out one UTF-16 unit at a time
+var index = 0;
+foreach (char c in label)
+{
+    var letter = char.IsLetter(c);
+    var answer = letter ? "yes" : "no";
+    Console.WriteLine($"    char {index}: [{c}] letter: {answer}");
+    if (letter)
+        letters++;
+    index++;
+}
+Console.WriteLine($"letters: {letters}");
+
+// Watch out: foreach splits 🌈 into two halves; runes keep it whole
+var rainbow = "丘 🌈";
+if (rainbow.Length != 4 || rainbow.EnumerateRunes().Count() != 3)
+    throw new Exception("expected 4 units and 3 runes");
+
+// Code 8.9.3
+var sign = "丘 ☀";
+// GetBytes builds a new array of the UTF-8 bytes
+byte outsideAscii = 0;
+var position = 0;
+foreach (var b in System.Text.Encoding.UTF8.GetBytes(sign))
+{
+    Console.WriteLine($"    byte {position}: {b:x}");
+    if (b > 127)
+        outsideAscii++;
+    position++;
+}
+Console.WriteLine($"non-ASCII bytes: {outsideAscii}");

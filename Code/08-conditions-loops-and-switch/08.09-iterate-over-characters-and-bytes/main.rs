@@ -1,0 +1,45 @@
+// Copyright (c) 2026 ToRust
+// SPDX-License-Identifier: MIT
+
+// Code 8.9.2
+fn main() {
+    let label = "丘 ☀";
+    let mut letters: u8 = 0;
+
+    // chars() hands out one Unicode character at a time
+    for (index, c) in label.chars().enumerate() {
+        let letter = c.is_alphabetic();
+        let answer = if letter { "yes" } else { "no" };
+        println!("    char {index}: [{c}] letter: {answer}");
+        if letter {
+            letters += 1;
+        }
+    }
+    println!("letters: {letters}");
+
+    // Watch out: outside the BMP, one char is two UTF-16 units
+    let rainbow = "丘 🌈";
+    assert_eq!(rainbow.chars().count(), 3);
+    assert_eq!(rainbow.encode_utf16().count(), 4);
+    // Watch out: が typed as か plus a combining mark is two chars
+    assert_eq!("か\u{3099}".chars().count(), 2);
+    // Watch out: a byte turned into a char is the wrong character
+    assert_eq!(0xe4_u8 as char, 'ä');
+
+    bytes();
+}
+
+// Code 8.9.4
+fn bytes() {
+    let sign = "丘 ☀";
+    let mut outside_ascii: u8 = 0;
+
+    // bytes() hands out the UTF-8 bytes the text is stored as
+    for (index, b) in sign.bytes().enumerate() {
+        println!("    byte {index}: {b:x}");
+        if b > 127 {
+            outside_ascii += 1;
+        }
+    }
+    println!("non-ASCII bytes: {outside_ascii}");
+}

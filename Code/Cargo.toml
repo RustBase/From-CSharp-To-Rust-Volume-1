@@ -1,0 +1,487 @@
+[package]
+name = "from-csharp-to-rust-volume-1"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0.104"
+cached = "4.1.1"
+fixed_decimal = "0.7.3"
+icu = "2.4.0"
+num-bigint = "0.5.1"
+rand = "0.10.3"
+rust_decimal = "1.43.0"
+textwrap = "0.16.4"
+unicode-normalization = "0.1.26"
+unicode-segmentation = "1.13.3"
+
+[[bin]]
+name = "r02-01"
+path = "02-variables-and-thinking-in-rust/02.01-declare-a-variable/main.rs"
+
+[[bin]]
+name = "r02-02"
+path = "02-variables-and-thinking-in-rust/02.02-reuse-a-variable-name-shadowing/main.rs"
+
+[[bin]]
+name = "r02-03"
+path = "02-variables-and-thinking-in-rust/02.03-declare-a-constant/main.rs"
+
+[[bin]]
+name = "r02-04"
+path = "02-variables-and-thinking-in-rust/02.04-assign-several-variables-at-once/main.rs"
+
+[[bin]]
+name = "r02-05"
+path = "02-variables-and-thinking-in-rust/02.05-compound-assignment-and-the-missing-increment/main.rs"
+
+[[bin]]
+name = "r02-06"
+path = "02-variables-and-thinking-in-rust/02.06-release-a-variable-early/main.rs"
+
+[[bin]]
+name = "r02-07"
+path = "02-variables-and-thinking-in-rust/02.07-share-a-variable-between-methods/main.rs"
+
+[[bin]]
+name = "r02-08"
+path = "02-variables-and-thinking-in-rust/02.08-the-principles-rust-is-built-on/main.rs"
+
+[[bin]]
+name = "r02-09"
+path = "02-variables-and-thinking-in-rust/02.09-a-value-has-exactly-one-owner/main.rs"
+
+[[bin]]
+name = "r02-10"
+path = "02-variables-and-thinking-in-rust/02.10-borrow-instead-of-copy/main.rs"
+
+[[bin]]
+name = "r02-11"
+path = "02-variables-and-thinking-in-rust/02.11-clone-and-copy/main.rs"
+
+[[bin]]
+name = "r02-12"
+path = "02-variables-and-thinking-in-rust/02.12-option-and-result-in-five-minutes/main.rs"
+
+[[bin]]
+name = "r02-13"
+path = "02-variables-and-thinking-in-rust/02.13-blocks-are-expressions-and-bool-conditions/main.rs"
+
+[[bin]]
+name = "r02-14"
+path = "02-variables-and-thinking-in-rust/02.14-the-six-compiler-errors-you-will-meet-first/main.rs"
+
+[[bin]]
+name = "r03-01"
+path = "03-numbers/03.01-choose-a-numeric-type-and-write-a-literal/main.rs"
+
+[[bin]]
+name = "r03-02"
+path = "03-numbers/03.02-handle-integer-overflow/main.rs"
+
+[[bin]]
+name = "r03-03"
+path = "03-numbers/03.03-convert-between-numeric-types/main.rs"
+
+[[bin]]
+name = "r03-04"
+path = "03-numbers/03.04-division-and-remainder/main.rs"
+
+[[bin]]
+name = "r03-05"
+path = "03-numbers/03.05-powers-roots-logs-and-trigonometry/main.rs"
+
+[[bin]]
+name = "r03-06"
+path = "03-numbers/03.06-absolute-value-min-max-clamp/main.rs"
+
+[[bin]]
+name = "r03-07"
+path = "03-numbers/03.07-floor-ceiling-truncate-and-round/main.rs"
+
+[[bin]]
+name = "r03-08"
+path = "03-numbers/03.08-infinity-nan-and-float-tolerance/main.rs"
+
+[[bin]]
+name = "r03-09"
+path = "03-numbers/03.09-bit-operators-and-shifts/main.rs"
+
+[[bin]]
+name = "r03-10"
+path = "03-numbers/03.10-parse-a-number-from-a-string/main.rs"
+
+[[bin]]
+name = "r03-11"
+path = "03-numbers/03.11-one-method-for-every-number-type/main.rs"
+
+[[bin]]
+name = "r03-12"
+path = "03-numbers/03.12-biginteger-and-decimal/main.rs"
+
+[[bin]]
+name = "r03-13"
+path = "03-numbers/03.13-random-numbers/main.rs"
+
+[[bin]]
+name = "r04-01"
+path = "04-booleans-comparison-null/04.01-boolean-operators/main.rs"
+
+[[bin]]
+name = "r04-02"
+path = "04-booleans-comparison-null/04.02-test-if-a-string-is-empty/main.rs"
+
+[[bin]]
+name = "r04-03"
+path = "04-booleans-comparison-null/04.03-compare-for-ordering-on-tuples-and-strings/main.rs"
+
+[[bin]]
+name = "r04-04"
+path = "04-booleans-comparison-null/04.04-compare-for-equality-and-why-some-types-cannot/main.rs"
+
+[[bin]]
+name = "r04-05"
+path = "04-booleans-comparison-null/04.05-conditional-operator/main.rs"
+
+[[bin]]
+name = "r04-06"
+path = "04-booleans-comparison-null/04.06-test-for-null/main.rs"
+
+[[bin]]
+name = "r04-07"
+path = "04-booleans-comparison-null/04.07-default-and-null-conditional-access/main.rs"
+
+[[bin]]
+name = "r04-08"
+path = "04-booleans-comparison-null/04.08-return-null-from-a-method/main.rs"
+
+[[bin]]
+name = "r04-09"
+path = "04-booleans-comparison-null/04.09-unwrap-an-safely/main.rs"
+
+[[bin]]
+name = "r04-10"
+path = "04-booleans-comparison-null/04.10-nullable-value-types/main.rs"
+
+[[bin]]
+name = "r04-11"
+path = "04-booleans-comparison-null/04.11-convert-between-and/main.rs"
+
+[[bin]]
+name = "r05-01"
+path = "05-strings-the-type/05.01-write-a-string-literal/main.rs"
+
+[[bin]]
+name = "r05-02"
+path = "05-strings-the-type/05.02-vs-vs-vs-which-to-use-where/main.rs"
+
+[[bin]]
+name = "r05-03"
+path = "05-strings-the-type/05.03-convert-between-and/main.rs"
+
+[[bin]]
+name = "r05-04"
+path = "05-strings-the-type/05.04-verbatim-raw-and-multi-line-strings/main.rs"
+
+[[bin]]
+name = "r05-05"
+path = "05-strings-the-type/05.05-escape-sequences-and-unicode-escapes/main.rs"
+
+[[bin]]
+name = "r05-06"
+path = "05-strings-the-type/05.06-get-the-length-of-a-string-counts-utf-16-units-counts-bytes/main.rs"
+
+[[bin]]
+name = "r05-07"
+path = "05-strings-the-type/05.07-index-a-character/main.rs"
+
+[[bin]]
+name = "r05-08"
+path = "05-strings-the-type/05.08-change-a-string-in-place-instead-of/main.rs"
+
+[[bin]]
+name = "r05-09"
+path = "05-strings-the-type/05.09-convert-anything-to-a-string/main.rs"
+
+[[bin]]
+name = "r05-10"
+path = "05-strings-the-type/05.10-convert-a-char-to-its-code-point-and-back/main.rs"
+
+[[bin]]
+name = "r05-11"
+path = "05-strings-the-type/05.11-surrogate-pairs-and-utf-16-and-utf-8/main.rs"
+
+[[bin]]
+name = "r05-12"
+path = "05-strings-the-type/05.12-utf-8-byte-literals/main.rs"
+
+[[bin]]
+name = "r05-13"
+path = "05-strings-the-type/05.13-encode-to-bytes-and-decode-from-bytes/main.rs"
+
+[[bin]]
+name = "r06-01"
+path = "06-formatting-and-output/06.01-string-interpolation-and-composite-formatting/main.rs"
+
+[[bin]]
+name = "r06-02"
+path = "06-formatting-and-output/06.02-print-a-line/main.rs"
+
+[[bin]]
+name = "r06-03"
+path = "06-formatting-and-output/06.03-width-alignment-fill/main.rs"
+
+[[bin]]
+name = "r06-04"
+path = "06-formatting-and-output/06.04-precision/main.rs"
+
+[[bin]]
+name = "r06-05"
+path = "06-formatting-and-output/06.05-zero-padding/main.rs"
+
+[[bin]]
+name = "r06-06"
+path = "06-formatting-and-output/06.06-hex-binary-scientific/main.rs"
+
+[[bin]]
+name = "r06-07"
+path = "06-formatting-and-output/06.07-debug-vs-display-and-the-debugger-view/main.rs"
+
+[[bin]]
+name = "r06-08"
+path = "06-formatting-and-output/06.08-build-a-string-piece-by-piece/main.rs"
+
+[[bin]]
+name = "r06-09"
+path = "06-formatting-and-output/06.09-print-to-stderr/main.rs"
+
+[[bin]]
+name = "r06-10"
+path = "06-formatting-and-output/06.10-thousands-separators/main.rs"
+
+[[bin]]
+name = "r06-11"
+path = "06-formatting-and-output/06.11-culture-aware-formatting/main.rs"
+
+[[bin]]
+name = "r07-01"
+path = "07-string-operations/07.01-concatenate-and-repeat/main.rs"
+
+[[bin]]
+name = "r07-02"
+path = "07-string-operations/07.02-trim-whitespace-characters-prefixes-and-suffixes/main.rs"
+
+[[bin]]
+name = "r07-03"
+path = "07-string-operations/07.03-search-a-string/main.rs"
+
+[[bin]]
+name = "r07-04"
+path = "07-string-operations/07.04-replace-all-or-only-the-first-match/main.rs"
+
+[[bin]]
+name = "r07-05"
+path = "07-string-operations/07.05-split-once/main.rs"
+
+[[bin]]
+name = "r07-06"
+path = "07-string-operations/07.06-upper-and-lower-case-and-ignoring-case/main.rs"
+
+[[bin]]
+name = "r07-07"
+path = "07-string-operations/07.07-pad-and-center/main.rs"
+
+[[bin]]
+name = "r07-08"
+path = "07-string-operations/07.08-take-a-substring-by-characters-not-bytes/main.rs"
+
+[[bin]]
+name = "r07-09"
+path = "07-string-operations/07.09-test-character-classes-and-whether-a-string-is-a-number/main.rs"
+
+[[bin]]
+name = "r07-10"
+path = "07-string-operations/07.10-title-case-capitalize-swap-case/main.rs"
+
+[[bin]]
+name = "r07-11"
+path = "07-string-operations/07.11-reverse-a-string/main.rs"
+
+[[bin]]
+name = "r07-12"
+path = "07-string-operations/07.12-wrap-text/main.rs"
+
+[[bin]]
+name = "r07-13"
+path = "07-string-operations/07.13-unicode-normalization-and-grapheme-clusters/main.rs"
+
+[[bin]]
+name = "r07-14"
+path = "07-string-operations/07.14-build-strings-without-extra-allocations/main.rs"
+
+[[bin]]
+name = "r08-01"
+path = "08-conditions-loops-and-switch/08.01-if-else-and-if-as-an-expression/main.rs"
+
+[[bin]]
+name = "r08-02"
+path = "08-conditions-loops-and-switch/08.02-switch-statements-and-switch-expressions-match/main.rs"
+
+[[bin]]
+name = "r08-03"
+path = "08-conditions-loops-and-switch/08.03-relational-logical-and-tuple-patterns-when-guards/main.rs"
+
+[[bin]]
+name = "r08-04"
+path = "08-conditions-loops-and-switch/08.04-property-and-list-patterns/main.rs"
+
+[[bin]]
+name = "r08-05"
+path = "08-conditions-loops-and-switch/08.05-while-and-do-while-loops/main.rs"
+
+[[bin]]
+name = "r08-06"
+path = "08-conditions-loops-and-switch/08.06-loop-until-a-result-is-found/main.rs"
+
+[[bin]]
+name = "r08-07"
+path = "08-conditions-loops-and-switch/08.07-break-and-continue-including-nested-loops/main.rs"
+
+[[bin]]
+name = "r08-08"
+path = "08-conditions-loops-and-switch/08.08-foreach-over-a-collection/main.rs"
+
+[[bin]]
+name = "r08-09"
+path = "08-conditions-loops-and-switch/08.09-iterate-over-characters-and-bytes/main.rs"
+
+[[bin]]
+name = "r08-10"
+path = "08-conditions-loops-and-switch/08.10-counting-loops-up-down-by-steps/main.rs"
+
+[[bin]]
+name = "r08-11"
+path = "08-conditions-loops-and-switch/08.11-loop-with-an-index-or-over-two-sequences/main.rs"
+
+[[bin]]
+name = "r08-12"
+path = "08-conditions-loops-and-switch/08.12-test-and-bind-in-one-step-or-return-early/main.rs"
+
+[[bin]]
+name = "r08-13"
+path = "08-conditions-loops-and-switch/08.13-loop-while-a-value-is-available-while-let/main.rs"
+
+[[bin]]
+name = "r09-01"
+path = "09-methods-lambdas-and-delegates/09.01-define-a-method-and-return-a-value/main.rs"
+
+[[bin]]
+name = "r09-02"
+path = "09-methods-lambdas-and-delegates/09.02-return-several-values/main.rs"
+
+[[bin]]
+name = "r09-03"
+path = "09-methods-lambdas-and-delegates/09.03-pass-by-reference/main.rs"
+
+[[bin]]
+name = "r09-04"
+path = "09-methods-lambdas-and-delegates/09.04-pass-a-string-to-a-method/main.rs"
+
+[[bin]]
+name = "r09-05"
+path = "09-methods-lambdas-and-delegates/09.05-lambdas-delegates-and-events/main.rs"
+
+[[bin]]
+name = "r09-06"
+path = "09-methods-lambdas-and-delegates/09.06-local-functions/main.rs"
+
+[[bin]]
+name = "r09-07"
+path = "09-methods-lambdas-and-delegates/09.07-closures-that-capture-variables/main.rs"
+
+[[bin]]
+name = "r09-08"
+path = "09-methods-lambdas-and-delegates/09.08-chain-operations-on-a-nullable/main.rs"
+
+[[bin]]
+name = "r09-09"
+path = "09-methods-lambdas-and-delegates/09.09-generic-methods-with-constraints/main.rs"
+
+[[bin]]
+name = "r09-10"
+path = "09-methods-lambdas-and-delegates/09.10-accept-any-sequence-or-anything-string-like/main.rs"
+
+[[bin]]
+name = "r09-11"
+path = "09-methods-lambdas-and-delegates/09.11-instead-of-overloading-optional-and-params-arguments/main.rs"
+
+[[bin]]
+name = "r09-12"
+path = "09-methods-lambdas-and-delegates/09.12-extension-methods/main.rs"
+
+[[bin]]
+name = "r09-13"
+path = "09-methods-lambdas-and-delegates/09.13-a-main-that-can-fail/main.rs"
+
+[[bin]]
+name = "r09-14"
+path = "09-methods-lambdas-and-delegates/09.14-memoize-a-method/main.rs"
+
+[[bin]]
+name = "r10-01"
+path = "10-errors-and-exceptions/10.01-try-catch-finally/main.rs"
+
+[[bin]]
+name = "r10-02"
+path = "10-errors-and-exceptions/10.02-throw-an-exception/main.rs"
+
+[[bin]]
+name = "r10-03"
+path = "10-errors-and-exceptions/10.03-let-an-error-propagate/main.rs"
+
+[[bin]]
+name = "r10-04"
+path = "10-errors-and-exceptions/10.04-decide-panic-or/main.rs"
+
+[[bin]]
+name = "r10-05"
+path = "10-errors-and-exceptions/10.05-crash-on-purpose/main.rs"
+
+[[bin]]
+name = "r10-06"
+path = "10-errors-and-exceptions/10.06-assertions-and-unfinished-code/main.rs"
+
+[[bin]]
+name = "r10-07"
+path = "10-errors-and-exceptions/10.07-catch-any-error-or-a-specific-type/main.rs"
+
+[[bin]]
+name = "r10-08"
+path = "10-errors-and-exceptions/10.08-exception-filters/main.rs"
+
+[[bin]]
+name = "r10-09"
+path = "10-errors-and-exceptions/10.09-clean-up-with-and/main.rs"
+
+[[bin]]
+name = "r10-10"
+path = "10-errors-and-exceptions/10.10-the-tryparse-pattern/main.rs"
+
+[[bin]]
+name = "r10-11"
+path = "10-errors-and-exceptions/10.11-collect-results-from-many-operations/main.rs"
+
+[[bin]]
+name = "r10-12"
+path = "10-errors-and-exceptions/10.12-recover-from-a-panic-and-why-you-should-not/main.rs"
+
+[[bin]]
+name = "r10-13"
+path = "10-errors-and-exceptions/10.13-quick-errors-in-applications/main.rs"
+
+[[bin]]
+name = "r10-14"
+path = "10-errors-and-exceptions/10.14-scope-to-a-few-lines-blocks/main.rs"
